@@ -40,7 +40,7 @@ public class BoxSpawner : MonoBehaviour
 
     private void OnGUI()
     {
-        Rect rect = new Rect(0, 0, 500, 200);
+        Rect rect = new Rect(10, 0, 500, 100);
 
         GUI.Label(rect, $"Use {_spawnAction.GetBindingDisplayString()} to spawn a cube.\nUse {_deleteAction.GetBindingDisplayString()} to remove a cube.");
     }
