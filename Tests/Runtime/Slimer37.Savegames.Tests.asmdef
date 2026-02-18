@@ -1,0 +1,11 @@
+{
+    "name": "Slimer37.Savegames.Tests",
+    "references": [
+        "Slimer37.Savegames"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": []
+}

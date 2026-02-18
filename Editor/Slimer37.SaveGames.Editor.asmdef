@@ -1,0 +1,10 @@
+{
+    "name": "Slimer37.Savegames.Editor",
+    "references": [
+      "Slimer37.Savegames"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": []
+}

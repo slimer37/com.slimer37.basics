@@ -1,0 +1,19 @@
+{
+  "name": "com.slimer37.savegames",
+  "displayName": "Save Games",
+  "version": "0.1.0",
+  "unity": "6000.3",
+  "unityRelease": "7f1",
+  "description": "Lets you create save games for Unity projects.\n\nData is stored via JSON in a top-level file, then larger object data is kept organized in a sibling zip archive.\n\nThe total \"save game\" exists as a folder, wherever you decide to place it.",
+  "dependencies": {
+    "com.unity.test-framework": "1.6.0"
+  },
+  "author": {
+    "name": "Alfred Roy M",
+    "url": "http://www.example.com",
+    "email": "example@email.com"
+  },
+  "changelogUrl": "https://example.com/changelog.html",
+  "documentationUrl": "https://example.com/",
+  "licensesUrl": "https://example.com/licensing.html"
+}
