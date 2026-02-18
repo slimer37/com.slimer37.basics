@@ -15,5 +15,11 @@
   },
   "changelogUrl": "https://example.com/changelog.html",
   "documentationUrl": "https://example.com/",
-  "licensesUrl": "https://example.com/licensing.html"
+  "licensesUrl": "https://example.com/licensing.html",
+  "samples": [
+    {
+      "displayName": "Simple Save and Load",
+      "path": "Samples/Simple Save and Load"
+    }
+  ]
 }
