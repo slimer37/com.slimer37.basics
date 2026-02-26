@@ -1,0 +1,18 @@
+{
+    "name": "Slimer37.Settings.Menu.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:e51c90ce86046e447ae881f120986e95"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

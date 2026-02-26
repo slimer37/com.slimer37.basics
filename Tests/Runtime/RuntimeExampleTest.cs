@@ -3,7 +3,7 @@ using UnityEngine.TestTools;
 using NUnit.Framework;
 using System.Collections;
 
-namespace Slimer37.Savegames.Tests 
+namespace Slimer37.Pausing.Savegames.Tests 
 {
 	
 	class RuntimeExampleTest 

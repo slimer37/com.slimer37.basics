@@ -4,7 +4,7 @@ using UnityEngine.TestTools;
 using NUnit.Framework;
 using System.Collections;
 
-namespace Slimer37.Savegames.Editor.Tests 
+namespace Slimer37.Pausing.Savegames.Editor.Tests 
 {
 	
 	class EditorExampleTest 

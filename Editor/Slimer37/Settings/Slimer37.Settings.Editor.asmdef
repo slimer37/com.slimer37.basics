@@ -1,8 +1,12 @@
 {
-    "name": "Slimer37.SaveGames",
+    "name": "Slimer37.Settings.Editor",
     "rootNamespace": "",
-    "references": [],
-    "includePlatforms": [],
+    "references": [
+        "GUID:ba036ca1586c00f4e90310ac84ca5afc"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,

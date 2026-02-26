@@ -1,10 +1,10 @@
 {
-  "name": "com.slimer37.savegames",
-  "displayName": "Save Games",
+  "name": "com.slimer37.basics",
+  "displayName": "Game Basics",
   "version": "0.1.0",
   "unity": "6000.3",
-  "unityRelease": "7f1",
-  "description": "Lets you create save games for Unity projects.\n\nData is stored via JSON in a top-level file, then larger object data is kept organized in a sibling zip archive.\n\nThe total \"save game\" exists as a folder, wherever you decide to place it.",
+  "unityRelease": "9f1",
+  "description": "Provides a clean scene-loader and settings menu, customizable with UI toolkit.",
   "dependencies": {
     "com.unity.test-framework": "1.6.0"
   },
@@ -18,8 +18,8 @@
   "licensesUrl": "https://example.com/licensing.html",
   "samples": [
     {
-      "displayName": "Simple Save and Load",
-      "path": "Samples/Simple Save and Load"
+      "displayName": "Simple Save And Load",
+      "path": "Samples/Simple Save And Load"
     }
   ]
 }
