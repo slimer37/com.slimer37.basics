@@ -20,7 +20,9 @@ public class LoadGUI : MonoBehaviour
 
     private void OnGUI()
     {
-        if (GUILayout.Button("Hello"))
+        if (SceneLoader.Current.IsLoading) return;
+
+        if (GUILayout.Button("Test"))
         {
             SceneLoader.Current.LoadWithLoadingScreen(new ILoadOperation[] { new FakeLoadOperation(5f) });
         }

@@ -16,6 +16,8 @@ namespace Slimer37.Basics.SceneLoading
     {
         private LoadingScreen _loadingScreen;
 
+        public bool IsLoading { get; private set; }
+
         public static SceneLoader Current { get; private set; }
 
         public event Action LoadingScreenShown;
@@ -100,11 +102,17 @@ namespace Slimer37.Basics.SceneLoading
             return operations;
         }
 
-        public void LoadWithLoadingScreen(ILoadOperation[] loadOperations) =>
+        public void LoadWithLoadingScreen(ILoadOperation[] loadOperations)
+        {
+            if (IsLoading) throw new InvalidOperationException("Cannot start new load operations while loading screen is still showing.");
+
             StartCoroutine(ShowLoadingScreen(loadOperations));
+        }
 
         private IEnumerator ShowLoadingScreen(ILoadOperation[] loadOperations)
         {
+            IsLoading = true;
+
             LoadingScreenShown?.Invoke();
 
             Time.timeScale = 1;
@@ -115,6 +123,8 @@ namespace Slimer37.Basics.SceneLoading
             yield return _loadingScreen.Show(false);
 
             LoadingScreenHidden?.Invoke();
+
+            IsLoading = false;
         }
     }
 }
