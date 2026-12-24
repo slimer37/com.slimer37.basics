@@ -13,27 +13,46 @@ namespace Slimer37.Basics.SceneLoading
         private ProgressBar _loadingBar;
         private Label _label;
 
+        private ILoadOperation[] _trackedOperations;
+
         protected override void SetupUI(VisualElement root)
         {
             _loadingBar = root.Q<ProgressBar>("loading-bar");
             _label = root.Q<Label>("progress-label");
-            
+
             _loadingBar.lowValue = 0;
             _loadingBar.highValue = 1;
 
             root.style.opacity = 0f;
         }
 
-        public IEnumerator DisplayProgress(ILoadOperation[] operations)
+        public IEnumerator Show(ILoadOperation[] operations)
         {
-            int total = operations.Length;
+            _trackedOperations = operations;
 
-            while (operations.Any(op => !op.IsDone))
+            yield return Show(true);
+
+            yield return new WaitUntil(() => _trackedOperations.All(op => op.IsDone));
+
+            _trackedOperations = null;
+
+            yield return Show(false);
+        }
+
+        private void Update()
+        {
+            if (_trackedOperations == null) return;
+
+            int total = _trackedOperations.Length;
+
+            if (total == 0)
             {
-                float progress = operations.Sum(op => op.PercentComplete) / total;
-                SetProgress(progress);
-                yield return null;
+                SetProgress(0f);
+                return;
             }
+
+            float progress = _trackedOperations.Sum(op => op.PercentComplete) / total;
+            SetProgress(progress);
         }
 
         private void SetProgress(float progress)
@@ -42,10 +61,10 @@ namespace Slimer37.Basics.SceneLoading
             _label.text = progress.ToString("P0");
         }
 
-        public IEnumerator Show(bool show)
+        private IEnumerator Show(bool show)
         {
             this.SetVisible(true);
-            
+
             SetProgress(show ? 0 : 1);
             yield return Fade(show ? 1 : 0);
 

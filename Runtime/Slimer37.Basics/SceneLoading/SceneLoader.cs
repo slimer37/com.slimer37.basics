@@ -117,10 +117,7 @@ namespace Slimer37.Basics.SceneLoading
 
             Time.timeScale = 1;
 
-            yield return _loadingScreen.Show(true);
-
-            yield return _loadingScreen.DisplayProgress(loadOperations);
-            yield return _loadingScreen.Show(false);
+            yield return _loadingScreen.Show(loadOperations);
 
             LoadingScreenHidden?.Invoke();
 
