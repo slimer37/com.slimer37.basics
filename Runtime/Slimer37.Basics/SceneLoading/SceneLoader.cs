@@ -23,7 +23,7 @@ namespace Slimer37.Basics.SceneLoading
         public event Action LoadingScreenShown;
         public event Action LoadingScreenHidden;
 
-        [RuntimeInitializeOnLoadMethod]
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Init()
         {
             SceneLoaderSettings settings = SceneLoaderSettings.Instance;
