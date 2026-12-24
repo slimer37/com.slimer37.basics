@@ -9,10 +9,11 @@ public class LoadGUI : MonoBehaviour
         public float PercentComplete => Mathf.Clamp01((Time.time - _startTime) / _duration);
 
         private readonly float _duration;
-        private float _startTime;
+        private readonly float _startTime;
 
         public FakeLoadOperation(float duration)
         {
+            _startTime = Time.time;
             _duration = duration;
         }
     }
