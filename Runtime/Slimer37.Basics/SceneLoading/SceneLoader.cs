@@ -1,88 +1,115 @@
 using System;
 using System.Collections;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
-using UnityEngine.ResourceManagement.AsyncOperations;
-using UnityEngine.ResourceManagement.ResourceProviders;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 
 namespace Slimer37.Basics.SceneLoading
 {
-    public class SceneLoader : MonoBehaviour
+    [AutoStaticsCleanup]
+    public partial class SceneLoader : MonoBehaviour
     {
-        [SerializeField] private LoadingScreen _loadingScreen;
-
-        private const string BaseSceneKey = "Base Scene";
+        private LoadingScreen _loadingScreen;
 
         public static SceneLoader Current { get; private set; }
 
-        public static event Action ExitingGameplayScene;
-        public static event Action LoadedGameplayScene;
+        public event Action LoadingScreenShown;
+        public event Action LoadingScreenHidden;
 
         [RuntimeInitializeOnLoadMethod]
         private static void Init()
         {
-            GameObject prefab = Resources.Load<GameObject>("SceneLoader");
+            SceneLoaderSettings settings = SceneLoaderSettings.Instance;
 
-            GameObject instance = Instantiate(prefab);
+            bool settingsValid = true;
 
-            instance.name = "Loading Screen";
+            if (!settings.LoadingScreenDocument)
+            {
+                Debug.LogError("No loading screen document specified.", settings);
+                settingsValid = false;
+            }
 
-            DontDestroyOnLoad(instance);
+            if (!settings.LoadingScreenPanel)
+            {
+                Debug.LogError("No loading screen panel settings specified.", settings);
+                settingsValid = false;
+            }
 
-            Current = instance.GetComponent<SceneLoader>();
+            if (!settingsValid) return;
+
+            GameObject loadingScreenHostObject = new("Loading Screen");
+
+            DontDestroyOnLoad(loadingScreenHostObject);
+
+            PanelRenderer renderer = loadingScreenHostObject.AddComponent<PanelRenderer>();
+
+            renderer.visualTreeAsset = settings.LoadingScreenDocument;
+            renderer.panelSettings = settings.LoadingScreenPanel;
+
+            Current = loadingScreenHostObject.AddComponent<SceneLoader>();
+
+            LoadingScreen loadingScreen = loadingScreenHostObject.AddComponent<LoadingScreen>();
+            loadingScreen.FadeTime = settings.FadeTime;
+
+            Current._loadingScreen = loadingScreen;
         }
 
-        /// <summary>
-        /// Load a collection of scenes, optionally with the base gameplay scene.
-        /// </summary>
-        /// <param name="isGameplayScene">True if the base scene should load also.</param>
-        /// <param name="sceneKeys">The scene key(s) to be loaded.</param>
-        public void Load(bool isGameplayScene, params object[] sceneKeys) =>
-            StartCoroutine(LoadScenes(isGameplayScene, sceneKeys));
-
-        private IEnumerator LoadScenes(bool isGameplayScene, params object[] sceneKeys)
+        public void LoadAddressableScenes(params object[] addressableSceneKeys)
         {
-            if (!isGameplayScene) ExitingGameplayScene?.Invoke();
-            
+            ILoadOperation[] loadOperations = GetLoadOperations(addressableSceneKeys,
+                (key, mode) =>
+                    new AsyncOperationHandleWrapper(Addressables.LoadSceneAsync(key, mode)));
+
+            LoadWithLoadingScreen(loadOperations);
+        }
+
+        public void LoadScenesByIndices(params int[] sceneIndices)
+        {
+            ILoadOperation[] loadOperations = GetLoadOperations(sceneIndices,
+                (sceneIndex, mode) => new AsyncOperationWrapper(SceneManager.LoadSceneAsync(sceneIndex, mode)));
+
+            LoadWithLoadingScreen(loadOperations);
+        }
+
+        public void LoadScenesByNames(params string[] sceneNames)
+        {
+            ILoadOperation[] loadOperations = GetLoadOperations(sceneNames,
+                (sceneName, mode) => new AsyncOperationWrapper(SceneManager.LoadSceneAsync(sceneName, mode)));
+
+            LoadWithLoadingScreen(loadOperations);
+        }
+
+        private ILoadOperation[] GetLoadOperations<T>(T[] keys, Func<T, LoadSceneMode, ILoadOperation> loader)
+        {
+            var operations = new ILoadOperation[keys.Length];
+
+            for (int i = 0; i < keys.Length; i++)
+            {
+                LoadSceneMode mode = i == 0 ? LoadSceneMode.Single : LoadSceneMode.Additive;
+
+                operations[i] = loader(keys[i], mode);
+            }
+
+            return operations;
+        }
+
+        public void LoadWithLoadingScreen(ILoadOperation[] loadOperations) =>
+            StartCoroutine(ShowLoadingScreen(loadOperations));
+
+        private IEnumerator ShowLoadingScreen(ILoadOperation[] loadOperations)
+        {
+            LoadingScreenShown?.Invoke();
+
             Time.timeScale = 1;
 
-            // Wait for loading screen to show.
-            yield return _loadingScreen.WaitToShow();
+            yield return _loadingScreen.Show(true);
 
-            if (isGameplayScene)
-            {
-                object[] copy = new object[sceneKeys.Length + 1];
+            yield return _loadingScreen.DisplayProgress(loadOperations);
+            yield return _loadingScreen.Show(false);
 
-                copy[0] = BaseSceneKey;
-
-                sceneKeys.CopyTo(copy, 1);
-
-                sceneKeys = copy;
-            }
-
-            var operations = new AsyncOperationHandle[sceneKeys.Length];
-
-            for (int i = 0; i < sceneKeys.Length; i++)
-            {
-                object key = sceneKeys[i];
-                LoadSceneMode mode = i > 0 ? LoadSceneMode.Additive : LoadSceneMode.Single;
-
-                operations[i] = Addressables.LoadSceneAsync(key, mode);
-            }
-
-            _loadingScreen.Activate(operations);
-
-            if (!isGameplayScene) yield break;
-
-            // Wait for base scene and primary scene to be loaded in.
-            yield return new WaitUntil(() => operations[0].IsDone && operations[1].IsDone);
-
-            Scene primaryScene = ((SceneInstance)operations[1].Result).Scene;
-
-            SceneManager.SetActiveScene(primaryScene);
-
-            LoadedGameplayScene?.Invoke();
+            LoadingScreenHidden?.Invoke();
         }
     }
 }

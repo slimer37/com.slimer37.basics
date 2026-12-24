@@ -1,28 +1,20 @@
 using System.Collections;
 using System.Linq;
-using Slimer37.Basics.UIToolkitUtility;
+using Slimer37.Basics.UI;
 using UnityEngine;
-using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UIElements;
 
 namespace Slimer37.Basics.SceneLoading
 {
-    [RequireComponent(typeof(UIDocument))]
-    internal class LoadingScreen : MonoBehaviour, IUIDocumentMenu
+    internal class LoadingScreen : PanelConsumer
     {
-        [SerializeField] private float _fadeTime;
-        
+        public float FadeTime { get; set; }
+
         private ProgressBar _loadingBar;
         private Label _label;
 
-        public UIDocument Document { get; private set; }
-
-        private void Awake()
+        protected override void SetupUI(VisualElement root)
         {
-            Document = GetComponent<UIDocument>();
-
-            VisualElement root = Document.rootVisualElement;
-
             _loadingBar = root.Q<ProgressBar>("loading-bar");
             _label = root.Q<Label>("progress-label");
             
@@ -32,11 +24,7 @@ namespace Slimer37.Basics.SceneLoading
             root.style.opacity = 0f;
         }
 
-        public IEnumerator WaitToShow() => Show(true);
-
-        public void Activate(AsyncOperationHandle[] ops) => StartCoroutine(DisplayProgress(ops));
-
-        private IEnumerator DisplayProgress(AsyncOperationHandle[] operations)
+        public IEnumerator DisplayProgress(ILoadOperation[] operations)
         {
             int total = operations.Length;
 
@@ -46,8 +34,6 @@ namespace Slimer37.Basics.SceneLoading
                 SetProgress(progress);
                 yield return null;
             }
-
-            yield return Show(false);
         }
 
         private void SetProgress(float progress)
@@ -56,7 +42,7 @@ namespace Slimer37.Basics.SceneLoading
             _label.text = progress.ToString("P0");
         }
 
-        private IEnumerator Show(bool show)
+        public IEnumerator Show(bool show)
         {
             this.SetVisible(true);
             
@@ -68,14 +54,14 @@ namespace Slimer37.Basics.SceneLoading
 
         private IEnumerator Fade(float to)
         {
-            VisualElement root = Document.rootVisualElement;
+            VisualElement root = currentRootElement;
             float start = root.style.opacity.value;
 
             float t = 0;
             while (t < 1)
             {
                 root.style.opacity = Mathf.Lerp(start, to, t);
-                t += Time.unscaledDeltaTime / _fadeTime;
+                t += Time.unscaledDeltaTime / FadeTime;
                 yield return null;
             }
 

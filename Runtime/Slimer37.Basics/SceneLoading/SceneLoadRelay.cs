@@ -10,7 +10,7 @@ namespace Slimer37.Basics.SceneLoading
 
         public void Load()
         {
-            SceneLoader.Current.Load(_withBase, _scenes);
+            SceneLoader.Current.LoadAddressableScenes(_withBase, _scenes);
         }
 
         [System.Serializable]

@@ -1,0 +1,53 @@
+using System.IO;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
+namespace Slimer37.Basics.SceneLoading
+{
+    internal class SceneLoaderSettings : ScriptableObject
+    {
+        public static SceneLoaderSettings Instance
+        {
+            get
+            {
+                if (s_loadedInstance) return s_loadedInstance;
+
+                return s_loadedInstance = Resources.Load<SceneLoaderSettings>("SceneLoaderSettings");
+            }
+        }
+
+        [field: SerializeField] public VisualTreeAsset LoadingScreenDocument { get; private set; }
+        [field: SerializeField] public PanelSettings LoadingScreenPanel { get; private set; }
+        [field: SerializeField] public float FadeTime { get; set; }
+        
+
+        private static SceneLoaderSettings s_loadedInstance;
+
+        private const string SettingsAssetPath = "Assets/Resources/SceneLoaderSettings.asset";
+        private const string DefaultLoadingScreenDocumentPath = "Packages/com.slimer37.basics/Runtime/UI/Default Loading Screen.uxml";
+        private const string DefaultLoadingScreenPanelPath = "Packages/com.slimer37.basics/Runtime/UI/Default Loading Screen Panel.asset";
+
+#if UNITY_EDITOR
+        [InitializeOnLoadMethod]
+        private static void CreateIfDoesntExist()
+        {
+            if (AssetDatabase.LoadAssetAtPath<SceneLoaderSettings>(SettingsAssetPath)) return;
+
+            SceneLoaderSettings settingsObject = CreateInstance<SceneLoaderSettings>();
+            Directory.CreateDirectory(Path.GetDirectoryName(SettingsAssetPath));
+            AssetDatabase.CreateAsset(settingsObject, SettingsAssetPath);
+            AssetDatabase.SaveAssets();
+        }
+
+        private void Reset()
+        {
+            LoadingScreenDocument = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DefaultLoadingScreenDocumentPath);
+            LoadingScreenPanel = AssetDatabase.LoadAssetAtPath<PanelSettings>(DefaultLoadingScreenPanelPath);
+        }
+#endif
+    }
+}

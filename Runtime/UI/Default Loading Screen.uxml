@@ -1,0 +1,5 @@
+<engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Packages/com.slimer37.basics/Runtime/UI/Default%20Loading%20Screen%20Styles.uss?fileID=7433441132597879392&amp;guid=965e3ecf7ba93c345ac87deee014597d&amp;type=3#Default Loading Screen Styles"/>
+    <engine:Label text="text" name="progress-label" style="color: rgb(255, 255, 255); font-size: 24px;"/>
+    <engine:ProgressBar value="22" name="loading-bar"/>
+</engine:UXML>
