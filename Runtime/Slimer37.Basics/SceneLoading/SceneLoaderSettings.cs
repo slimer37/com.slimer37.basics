@@ -22,7 +22,7 @@ namespace Slimer37.Basics.SceneLoading
 
         [field: SerializeField] public VisualTreeAsset LoadingScreenDocument { get; private set; }
         [field: SerializeField] public PanelSettings LoadingScreenPanel { get; private set; }
-        [field: SerializeField] public float FadeTime { get; set; }
+        [field: SerializeField] public float FadeTime { get; set; } = 0.25f;
         
 
         private static SceneLoaderSettings s_loadedInstance;
