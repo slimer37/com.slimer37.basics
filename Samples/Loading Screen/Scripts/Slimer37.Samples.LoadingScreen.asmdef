@@ -1,0 +1,16 @@
+{
+    "name": "Slimer37.Samples.LoadingScreen",
+    "rootNamespace": "",
+    "references": [
+        "GUID:c4f2f844f7a4b8b498002031443c1afb"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,53 +1,58 @@
 using System.Collections;
 using System.Linq;
-using Slimer37.Basics.UIToolkitUtility;
+using Slimer37.Basics.UI;
 using UnityEngine;
-using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UIElements;
 
 namespace Slimer37.Basics.SceneLoading
 {
-    [RequireComponent(typeof(UIDocument))]
-    internal class LoadingScreen : MonoBehaviour, IUIDocumentMenu
+    internal class LoadingScreen : PanelConsumer
     {
-        [SerializeField] private float _fadeTime;
-        
+        public float FadeTime { get; set; }
+
         private ProgressBar _loadingBar;
         private Label _label;
 
-        public UIDocument Document { get; private set; }
+        private ILoadOperation[] _trackedOperations;
 
-        private void Awake()
+        protected override void SetupUI(VisualElement root)
         {
-            Document = GetComponent<UIDocument>();
-
-            VisualElement root = Document.rootVisualElement;
-
             _loadingBar = root.Q<ProgressBar>("loading-bar");
             _label = root.Q<Label>("progress-label");
-            
+
             _loadingBar.lowValue = 0;
             _loadingBar.highValue = 1;
 
             root.style.opacity = 0f;
         }
 
-        public IEnumerator WaitToShow() => Show(true);
-
-        public void Activate(AsyncOperationHandle[] ops) => StartCoroutine(DisplayProgress(ops));
-
-        private IEnumerator DisplayProgress(AsyncOperationHandle[] operations)
+        public IEnumerator Show(ILoadOperation[] operations)
         {
-            int total = operations.Length;
+            _trackedOperations = operations;
 
-            while (operations.Any(op => !op.IsDone))
-            {
-                float progress = operations.Sum(op => op.PercentComplete) / total;
-                SetProgress(progress);
-                yield return null;
-            }
+            yield return Show(true);
+
+            yield return new WaitUntil(() => _trackedOperations.All(op => op.IsDone));
+
+            _trackedOperations = null;
 
             yield return Show(false);
+        }
+
+        private void Update()
+        {
+            if (_trackedOperations == null) return;
+
+            int total = _trackedOperations.Length;
+
+            if (total == 0)
+            {
+                SetProgress(0f);
+                return;
+            }
+
+            float progress = _trackedOperations.Sum(op => op.PercentComplete) / total;
+            SetProgress(progress);
         }
 
         private void SetProgress(float progress)
@@ -59,7 +64,7 @@ namespace Slimer37.Basics.SceneLoading
         private IEnumerator Show(bool show)
         {
             this.SetVisible(true);
-            
+
             SetProgress(show ? 0 : 1);
             yield return Fade(show ? 1 : 0);
 
@@ -68,14 +73,14 @@ namespace Slimer37.Basics.SceneLoading
 
         private IEnumerator Fade(float to)
         {
-            VisualElement root = Document.rootVisualElement;
+            VisualElement root = currentRootElement;
             float start = root.style.opacity.value;
 
             float t = 0;
             while (t < 1)
             {
                 root.style.opacity = Mathf.Lerp(start, to, t);
-                t += Time.unscaledDeltaTime / _fadeTime;
+                t += Time.unscaledDeltaTime / FadeTime;
                 yield return null;
             }
 

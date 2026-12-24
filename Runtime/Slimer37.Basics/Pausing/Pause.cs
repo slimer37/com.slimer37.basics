@@ -1,5 +1,5 @@
 using System;
-using Slimer37.Basics.UIToolkitUtility;
+using Slimer37.Basics.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;

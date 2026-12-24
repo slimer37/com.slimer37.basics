@@ -1,5 +1,5 @@
 using System;
-using Slimer37.Basics.UIToolkitUtility;
+using Slimer37.Basics.UI;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -7,15 +7,13 @@ using UnityEngine.UIElements;
 namespace Slimer37.Basics.Pausing
 {
     [RequireComponent(typeof(UIDocument))]
-    public class PauseMenu : MonoBehaviour, IUIDocumentMenu
+    public class PauseMenu : PanelConsumer
     {
         [Serializable]
-        private class SubMenu : IUIDocumentMenu
+        private class SubMenu
         {
             public string Label;
-            public UIDocument Menu;
-
-            public UIDocument Document => Menu;
+            public PanelRenderer Renderer;
         }
 
         [Serializable]
@@ -37,9 +35,9 @@ namespace Slimer37.Basics.Pausing
 
         public bool CloseMenuOrSubMenu()
         {
-            if (_activeSubMenu != null && _activeSubMenu.IsShowing())
+            if (_activeSubMenu != null && _activeSubMenu.Renderer.enabled)
             {
-                _activeSubMenu.SetVisible(false);
+                _activeSubMenu.Renderer.enabled = false;
                 _activeSubMenu = null;
                 
                 return false;
@@ -49,12 +47,8 @@ namespace Slimer37.Basics.Pausing
             return true;
         }
 
-        private void Awake()
+        protected override void SetupUI(VisualElement root)
         {
-            Document = GetComponent<UIDocument>();
-
-            VisualElement root = Document.rootVisualElement;
-            
             root.Clear();
             
             root.styleSheets.Add(_styleSheet);
@@ -79,7 +73,7 @@ namespace Slimer37.Basics.Pausing
 
                 menuButton.clicked += () =>
                 {
-                    subMenu.SetVisible(true);
+                    subMenu.Renderer.enabled = true;
                     _activeSubMenu = subMenu;
                 };
                 
