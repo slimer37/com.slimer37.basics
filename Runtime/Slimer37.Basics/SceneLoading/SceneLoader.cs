@@ -2,9 +2,12 @@ using System;
 using System.Collections;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
+
+#if UNITY_ADDRESSABLES
+using UnityEngine.AddressableAssets;
+#endif
 
 namespace Slimer37.Basics.SceneLoading
 {
@@ -56,6 +59,7 @@ namespace Slimer37.Basics.SceneLoading
             Current._loadingScreen = loadingScreen;
         }
 
+#if UNITY_ADDRESSABLES
         public void LoadAddressableScenes(params object[] addressableSceneKeys)
         {
             ILoadOperation[] loadOperations = GetLoadOperations(addressableSceneKeys,
@@ -64,6 +68,7 @@ namespace Slimer37.Basics.SceneLoading
 
             LoadWithLoadingScreen(loadOperations);
         }
+#endif
 
         public void LoadScenesByIndices(params int[] sceneIndices)
         {

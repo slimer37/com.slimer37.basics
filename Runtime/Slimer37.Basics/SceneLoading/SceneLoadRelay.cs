@@ -1,3 +1,4 @@
+#if UNITY_ADDRESSABLES
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
@@ -24,3 +25,4 @@ namespace Slimer37.Basics.SceneLoading
         }
     }
 }
+#endif

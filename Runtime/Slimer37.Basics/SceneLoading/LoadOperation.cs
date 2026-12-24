@@ -1,5 +1,8 @@
 using UnityEngine;
+
+#if UNITY_ADDRESSABLES
 using UnityEngine.ResourceManagement.AsyncOperations;
+#endif
 
 namespace Slimer37.Basics.SceneLoading
 {
@@ -11,6 +14,7 @@ namespace Slimer37.Basics.SceneLoading
 
     public partial class SceneLoader
     {
+#if UNITY_ADDRESSABLES
         private class AsyncOperationHandleWrapper : ILoadOperation
         {
             private readonly AsyncOperationHandle _handle;
@@ -23,6 +27,7 @@ namespace Slimer37.Basics.SceneLoading
             public bool IsDone => _handle.IsDone;
             public float PercentComplete => _handle.PercentComplete;
         }
+#endif
 
         private class AsyncOperationWrapper : ILoadOperation
         {
