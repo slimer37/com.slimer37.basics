@@ -1,8 +1,8 @@
-using System.IO;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 #if UNITY_EDITOR
+using System.IO;
 using UnityEditor;
 #endif
 
@@ -16,7 +16,7 @@ namespace Slimer37.Basics.SceneLoading
             {
                 if (s_loadedInstance) return s_loadedInstance;
 
-                return s_loadedInstance = Resources.Load<SceneLoaderSettings>("SceneLoaderSettings");
+                return s_loadedInstance = Resources.Load<SceneLoaderSettings>("Loading Screen Settings");
             }
         }
 
@@ -27,11 +27,11 @@ namespace Slimer37.Basics.SceneLoading
 
         private static SceneLoaderSettings s_loadedInstance;
 
-        private const string SettingsAssetPath = "Assets/Resources/SceneLoaderSettings.asset";
+#if UNITY_EDITOR
+        private const string SettingsAssetPath = "Assets/Resources/Loading Screen Settings.asset";
         private const string DefaultLoadingScreenDocumentPath = "Packages/com.slimer37.basics/Runtime/UI/Default Loading Screen.uxml";
         private const string DefaultLoadingScreenPanelPath = "Packages/com.slimer37.basics/Runtime/UI/Default Loading Screen Panel.asset";
 
-#if UNITY_EDITOR
         [InitializeOnLoadMethod]
         private static void CreateIfDoesntExist()
         {
