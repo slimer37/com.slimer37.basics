@@ -2,24 +2,18 @@
   "name": "com.slimer37.basics",
   "displayName": "Game Basics",
   "version": "0.1.0",
-  "unity": "6000.3",
-  "unityRelease": "9f1",
-  "description": "Provides a clean scene-loader and settings menu, customizable with UI toolkit.",
+  "unity": "6000.6",
+  "unityRelease": "10f1",
+  "description": "Provides a loading screen, pause menu, and settings menu, all customizable with UI toolkit.",
   "dependencies": {
-    "com.unity.test-framework": "1.6.0"
   },
   "author": {
-    "name": "Alfred Roy M",
-    "url": "http://www.example.com",
-    "email": "example@email.com"
+    "name": "slimer37"
   },
-  "changelogUrl": "https://example.com/changelog.html",
-  "documentationUrl": "https://example.com/",
-  "licensesUrl": "https://example.com/licensing.html",
   "samples": [
     {
-      "displayName": "Simple Save And Load",
-      "path": "Samples/Simple Save And Load"
+      "displayName": "Loading Screen Demo",
+      "path": "Samples/Loading Screen"
     }
   ]
 }
