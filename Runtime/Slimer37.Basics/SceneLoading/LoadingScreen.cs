@@ -8,8 +8,6 @@ namespace Slimer37.Basics.SceneLoading
 {
     internal class LoadingScreen : PanelConsumer
     {
-        public float FadeTime { get; set; }
-
         private ProgressBar _loadingBar;
         private Label _label;
 
@@ -58,7 +56,7 @@ namespace Slimer37.Basics.SceneLoading
         private void SetProgress(float progress)
         {
             _loadingBar.value = progress;
-            _label.text = progress.ToString("P0");
+            _label.text = string.Format(SceneLoaderSettings.Instance.ProgressFormat, progress * 100f);
         }
 
         private IEnumerator Show(bool show)
@@ -80,7 +78,7 @@ namespace Slimer37.Basics.SceneLoading
             while (t < 1)
             {
                 root.style.opacity = Mathf.Lerp(start, to, t);
-                t += Time.unscaledDeltaTime / FadeTime;
+                t += Time.unscaledDeltaTime / SceneLoaderSettings.Instance.FadeTime;
                 yield return null;
             }
 

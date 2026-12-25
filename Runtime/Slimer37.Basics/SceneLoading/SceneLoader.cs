@@ -56,7 +56,6 @@ namespace Slimer37.Basics.SceneLoading
             Current = loadingScreenHostObject.AddComponent<SceneLoader>();
 
             LoadingScreen loadingScreen = loadingScreenHostObject.AddComponent<LoadingScreen>();
-            loadingScreen.FadeTime = settings.FadeTime;
 
             Current._loadingScreen = loadingScreen;
         }
