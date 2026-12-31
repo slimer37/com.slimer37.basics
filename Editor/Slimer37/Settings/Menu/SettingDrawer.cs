@@ -1,8 +1,7 @@
-using Slimer37.Basics.Settings.Menu;
 using UnityEditor;
 using UnityEngine;
 
-namespace Editor.Slimer37.Settings.Menu
+namespace Slimer37.Settings.Menu.Editor
 {
     [CustomPropertyDrawer(typeof(SettingList.Setting))]
     public class SettingDrawer : PropertyDrawer
