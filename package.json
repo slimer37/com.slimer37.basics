@@ -12,8 +12,8 @@
   },
   "samples": [
     {
-      "displayName": "Loading Screen Demo",
-      "path": "Samples/Loading Screen"
+      "displayName": "Default UI Demos",
+      "path": "Samples/Demo"
     }
   ]
 }
