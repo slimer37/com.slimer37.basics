@@ -1,10 +1,10 @@
 using System.Collections;
 using System.Linq;
-using Slimer37.Basics.UI;
+using Slimer37.UI;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Slimer37.Basics.SceneLoading
+namespace Slimer37.SceneLoading
 {
     internal class LoadingScreen : PanelConsumer
     {

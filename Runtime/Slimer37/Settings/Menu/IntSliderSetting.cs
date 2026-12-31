@@ -1,8 +1,7 @@
-using Slimer37.Settings;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Slimer37.Basics.Settings.Menu
+namespace Slimer37.Settings.Menu
 {
     public sealed class IntSliderSetting : SliderSetting<SliderInt, int>
     {

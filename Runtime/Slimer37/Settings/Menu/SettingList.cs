@@ -1,14 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-#if UNITY_EDITOR
-using System.IO;
-using UnityEditor;
-#endif
-
-namespace Slimer37.Basics.Settings.Menu
+namespace Slimer37.Settings.Menu
 {
     public class SettingList : ScriptableObject
     {

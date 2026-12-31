@@ -1,10 +1,10 @@
 using System;
-using Slimer37.Basics.UI;
+using Slimer37.UI;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
 
-namespace Slimer37.Basics.Pausing
+namespace Slimer37.Pausing
 {
     [RequireComponent(typeof(UIDocument))]
     public class PauseMenu : PanelConsumer

@@ -1,12 +1,9 @@
+using System.IO;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-#if UNITY_EDITOR
-using System.IO;
-using UnityEditor;
-#endif
-
-namespace Slimer37.Basics.SceneLoading
+namespace Slimer37.SceneLoading
 {
     internal class SceneLoaderSettings : ScriptableObject
     {

@@ -2,14 +2,11 @@ using System;
 using System.Collections;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
-#if UNITY_ADDRESSABLES
-using UnityEngine.AddressableAssets;
-#endif
-
-namespace Slimer37.Basics.SceneLoading
+namespace Slimer37.SceneLoading
 {
     [AutoStaticsCleanup]
     public partial class SceneLoader : MonoBehaviour

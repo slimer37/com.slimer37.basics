@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Slimer37.Basics.UI
+namespace Slimer37.UI
 {
     [RequireComponent(typeof(PanelRenderer))]
     public abstract class PanelConsumer : MonoBehaviour

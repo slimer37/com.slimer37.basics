@@ -1,9 +1,8 @@
 using System;
 using System.Globalization;
-using Slimer37.Settings;
 using UnityEngine.UIElements;
 
-namespace Slimer37.Basics.Settings.Menu
+namespace Slimer37.Settings.Menu
 {
     public abstract class SliderSetting<TSlider, TValueType> : SettingControl
         where TSlider : BaseSlider<TValueType>, new()

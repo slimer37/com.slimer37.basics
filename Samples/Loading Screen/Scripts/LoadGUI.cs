@@ -1,4 +1,4 @@
-using Slimer37.Basics.SceneLoading;
+using Slimer37.SceneLoading;
 using UnityEngine;
 
 public class LoadGUI : MonoBehaviour

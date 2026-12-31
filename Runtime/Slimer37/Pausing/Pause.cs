@@ -1,14 +1,13 @@
 using System;
-using Slimer37.Basics.UI;
+using Slimer37.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-
 #if FMOD_UNITY
 using FMODUnity;
 #endif
 
-namespace Slimer37.Basics.Pausing
+namespace Slimer37.Pausing
 {
     public class Pause : MonoBehaviour
     {

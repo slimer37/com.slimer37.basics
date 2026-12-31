@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace Slimer37.Basics.UI
+namespace Slimer37.UI
 {
     public static class PanelConsumerExtensions
     {

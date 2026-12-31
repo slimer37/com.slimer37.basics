@@ -1,7 +1,7 @@
 using System;
 using UnityEngine.UIElements;
 
-namespace Slimer37.Basics.Settings.Menu
+namespace Slimer37.Settings.Menu
 {
     public static class SliderSettingHelper
     {

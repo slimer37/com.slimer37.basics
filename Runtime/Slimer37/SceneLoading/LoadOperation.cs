@@ -1,10 +1,7 @@
 using UnityEngine;
-
-#if UNITY_ADDRESSABLES
 using UnityEngine.ResourceManagement.AsyncOperations;
-#endif
 
-namespace Slimer37.Basics.SceneLoading
+namespace Slimer37.SceneLoading
 {
     public interface ILoadOperation
     {
