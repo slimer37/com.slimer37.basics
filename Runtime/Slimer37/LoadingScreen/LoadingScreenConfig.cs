@@ -5,8 +5,8 @@ using UnityEngine.UIElements;
 
 namespace Slimer37.LoadingScreen
 {
-    [CreateResource("Loading Screen Settings")]
-    internal class LoadingScreenSettings : SettingsObject.ScriptableSingleton<LoadingScreenSettings>
+    [CreateResource("Loading Screen Config")]
+    internal class LoadingScreenConfig : SettingsObject.ScriptableSingleton<LoadingScreenConfig>
     {
         [field: SerializeField] public VisualTreeAsset Document { get; private set; }
         [field: SerializeField] public PanelSettings Panel { get; private set; }

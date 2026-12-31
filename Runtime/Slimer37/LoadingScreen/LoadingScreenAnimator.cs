@@ -35,7 +35,7 @@ namespace Slimer37.LoadingScreen
 
             SetProgress(0f);
 
-            yield return new WaitForSeconds(LoadingScreenSettings.Instance.MinimumDuration);
+            yield return new WaitForSeconds(LoadingScreenConfig.Instance.MinimumDuration);
             yield return new WaitUntil(() => _trackedOperations.All(op => op.IsDone));
 
             SetProgress(1f);
@@ -44,7 +44,7 @@ namespace Slimer37.LoadingScreen
 
             currentRootElement.SetCheckedPseudoState(true);
 
-            yield return new WaitForSeconds(LoadingScreenSettings.Instance.OutTransitionDuration);
+            yield return new WaitForSeconds(LoadingScreenConfig.Instance.OutTransitionDuration);
 
             this.SetVisible(false);
         }
@@ -68,7 +68,7 @@ namespace Slimer37.LoadingScreen
         private void SetProgress(float progress)
         {
             _loadingBar.value = progress;
-            _label.text = string.Format(LoadingScreenSettings.Instance.ProgressFormat, progress * 100f);
+            _label.text = string.Format(LoadingScreenConfig.Instance.ProgressFormat, progress * 100f);
         }
     }
 }

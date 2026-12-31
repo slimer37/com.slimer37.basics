@@ -21,9 +21,9 @@ namespace Slimer37.LoadingScreen
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Init()
         {
-            LoadingScreenSettings settings = LoadingScreenSettings.Instance;
+            LoadingScreenConfig config = LoadingScreenConfig.Instance;
 
-            if (!settings.CheckValid()) return;
+            if (!config.CheckValid()) return;
 
             GameObject loadingScreenHostObject = new("Loading Screen");
 
@@ -31,8 +31,8 @@ namespace Slimer37.LoadingScreen
 
             PanelRenderer renderer = loadingScreenHostObject.AddComponent<PanelRenderer>();
 
-            renderer.visualTreeAsset = settings.Document;
-            renderer.panelSettings = settings.Panel;
+            renderer.visualTreeAsset = config.Document;
+            renderer.panelSettings = config.Panel;
 
             Current = loadingScreenHostObject.AddComponent<LoadingScreen>();
 
