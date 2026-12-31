@@ -2,7 +2,7 @@ using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
 
-namespace Slimer37.Settings.VolumeSetting
+namespace Slimer37.Settings.FMOD
 {
     public class BusVolume : MonoBehaviour
     {

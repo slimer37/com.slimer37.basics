@@ -2,7 +2,7 @@ using System;
 using FMODUnity;
 using UnityEngine;
 
-namespace Slimer37.Settings.VolumeSetting
+namespace Slimer37.Settings.FMOD
 {
     [CreateAssetMenu(fileName = "Bus Volume Relay", menuName = "Game/Bus Volume Relay", order = 0)]
     public class BusVolumeRelay : ScriptableObject
