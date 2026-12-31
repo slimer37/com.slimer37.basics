@@ -14,8 +14,6 @@ namespace Slimer37.Basics.SceneLoading
     [AutoStaticsCleanup]
     public partial class SceneLoader : MonoBehaviour
     {
-        private LoadingScreen _loadingScreen;
-
         public bool IsLoading { get; private set; }
 
         public static SceneLoader Current { get; private set; }
@@ -28,21 +26,7 @@ namespace Slimer37.Basics.SceneLoading
         {
             SceneLoaderSettings settings = SceneLoaderSettings.Instance;
 
-            bool settingsValid = true;
-
-            if (!settings.LoadingScreenDocument)
-            {
-                Debug.LogError("No loading screen document specified.", settings);
-                settingsValid = false;
-            }
-
-            if (!settings.LoadingScreenPanel)
-            {
-                Debug.LogError("No loading screen panel settings specified.", settings);
-                settingsValid = false;
-            }
-
-            if (!settingsValid) return;
+            if (!settings.CheckValid()) return;
 
             GameObject loadingScreenHostObject = new("Loading Screen");
 
@@ -55,9 +39,7 @@ namespace Slimer37.Basics.SceneLoading
 
             Current = loadingScreenHostObject.AddComponent<SceneLoader>();
 
-            LoadingScreen loadingScreen = loadingScreenHostObject.AddComponent<LoadingScreen>();
-
-            Current._loadingScreen = loadingScreen;
+            loadingScreenHostObject.AddComponent<LoadingScreen>();
         }
 
 #if UNITY_ADDRESSABLES
@@ -108,6 +90,7 @@ namespace Slimer37.Basics.SceneLoading
             StartCoroutine(ShowLoadingScreen(loadOperations));
         }
 
+        // ReSharper disable Unity.PerformanceAnalysis
         private IEnumerator ShowLoadingScreen(ILoadOperation[] loadOperations)
         {
             IsLoading = true;
@@ -116,7 +99,7 @@ namespace Slimer37.Basics.SceneLoading
 
             Time.timeScale = 1;
 
-            yield return _loadingScreen.Show(loadOperations);
+            yield return GetComponent<LoadingScreen>().Show(loadOperations);
 
             LoadingScreenHidden?.Invoke();
 

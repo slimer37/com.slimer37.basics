@@ -22,10 +22,26 @@ namespace Slimer37.Basics.SceneLoading
 
         [field: SerializeField] public VisualTreeAsset LoadingScreenDocument { get; private set; }
         [field: SerializeField] public PanelSettings LoadingScreenPanel { get; private set; }
-        [field: SerializeField] public float FadeTime { get; set; } = 0.25f;
+        [field: SerializeField] public float MinimumDuration { get; set; } = 0.25f;
+        [field: SerializeField] public float OutTransitionDuration { get; set; } = 0.25f;
         [field: SerializeField] public string ProgressFormat { get; set; } = "{0:N0}%";
 
         private static SceneLoaderSettings s_loadedInstance;
+
+        private bool Require(Object value, string label)
+        {
+            if (value) return true;
+
+            Debug.LogError($"{label} is not assigned.", this);
+
+            return false;
+        }
+
+        public bool CheckValid()
+        {
+            return Require(LoadingScreenDocument, nameof(LoadingScreenDocument)) &
+                   Require(LoadingScreenPanel, nameof(LoadingScreenPanel));
+        }
 
 #if UNITY_EDITOR
         private const string SettingsAssetPath = "Assets/Resources/Loading Screen Settings.asset";

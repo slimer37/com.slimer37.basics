@@ -21,20 +21,32 @@ namespace Slimer37.Basics.SceneLoading
             _loadingBar.lowValue = 0;
             _loadingBar.highValue = 1;
 
-            root.style.opacity = 0f;
+            root.SetCheckedPseudoState(true);
+
+            this.SetVisible(false);
         }
 
         public IEnumerator Show(ILoadOperation[] operations)
         {
             _trackedOperations = operations;
 
-            yield return Show(true);
+            this.SetVisible(true);
+            currentRootElement.SetCheckedPseudoState(false);
 
+            SetProgress(0f);
+
+            yield return new WaitForSeconds(SceneLoaderSettings.Instance.MinimumDuration);
             yield return new WaitUntil(() => _trackedOperations.All(op => op.IsDone));
+
+            SetProgress(1f);
 
             _trackedOperations = null;
 
-            yield return Show(false);
+            currentRootElement.SetCheckedPseudoState(true);
+
+            yield return new WaitForSeconds(SceneLoaderSettings.Instance.OutTransitionDuration);
+
+            this.SetVisible(false);
         }
 
         private void Update()
@@ -57,32 +69,6 @@ namespace Slimer37.Basics.SceneLoading
         {
             _loadingBar.value = progress;
             _label.text = string.Format(SceneLoaderSettings.Instance.ProgressFormat, progress * 100f);
-        }
-
-        private IEnumerator Show(bool show)
-        {
-            this.SetVisible(true);
-
-            SetProgress(show ? 0 : 1);
-            yield return Fade(show ? 1 : 0);
-
-            if (!show) this.SetVisible(false);
-        }
-
-        private IEnumerator Fade(float to)
-        {
-            VisualElement root = currentRootElement;
-            float start = root.style.opacity.value;
-
-            float t = 0;
-            while (t < 1)
-            {
-                root.style.opacity = Mathf.Lerp(start, to, t);
-                t += Time.unscaledDeltaTime / SceneLoaderSettings.Instance.FadeTime;
-                yield return null;
-            }
-
-            root.style.opacity = to;
         }
     }
 }

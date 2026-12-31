@@ -1,10 +1,20 @@
 :root {
+    transition-property: opacity;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-in-out-sine;
+
     background-color: rgb(15, 15, 15);
     justify-content: flex-end;
     padding-left: 10px;
     padding-right: 10px;
     padding-top: 10px;
     padding-bottom: 10px;
+
+    opacity: 1;
+}
+
+:root:checked {
+    opacity: 0;
 }
 
 .unity-progress-bar__progress {
