@@ -37,6 +37,7 @@ namespace Slimer37.LoadingScreen
         {
             Document = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DefaultLoadingScreenDocumentPath);
             Panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(DefaultLoadingScreenPanelPath);
+            AssetDatabase.SaveAssetIfDirty(this);
         }
 #endif
     }
