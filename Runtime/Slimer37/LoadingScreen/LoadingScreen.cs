@@ -6,22 +6,22 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
-namespace Slimer37.SceneLoading
+namespace Slimer37.LoadingScreen
 {
     [AutoStaticsCleanup]
-    public partial class SceneLoader : MonoBehaviour
+    public partial class LoadingScreen : MonoBehaviour
     {
         public bool IsLoading { get; private set; }
 
-        public static SceneLoader Current { get; private set; }
+        public static LoadingScreen Current { get; private set; }
 
-        public event Action LoadingScreenShown;
-        public event Action LoadingScreenHidden;
+        public event Action OnShown;
+        public event Action OnHidden;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Init()
         {
-            SceneLoaderSettings settings = SceneLoaderSettings.Instance;
+            LoadingScreenSettings settings = LoadingScreenSettings.Instance;
 
             if (!settings.CheckValid()) return;
 
@@ -31,12 +31,12 @@ namespace Slimer37.SceneLoading
 
             PanelRenderer renderer = loadingScreenHostObject.AddComponent<PanelRenderer>();
 
-            renderer.visualTreeAsset = settings.LoadingScreenDocument;
-            renderer.panelSettings = settings.LoadingScreenPanel;
+            renderer.visualTreeAsset = settings.Document;
+            renderer.panelSettings = settings.Panel;
 
-            Current = loadingScreenHostObject.AddComponent<SceneLoader>();
+            Current = loadingScreenHostObject.AddComponent<LoadingScreen>();
 
-            loadingScreenHostObject.AddComponent<LoadingScreen>();
+            loadingScreenHostObject.AddComponent<LoadingScreenAnimator>();
         }
 
 #if UNITY_ADDRESSABLES
@@ -92,13 +92,13 @@ namespace Slimer37.SceneLoading
         {
             IsLoading = true;
 
-            LoadingScreenShown?.Invoke();
+            OnShown?.Invoke();
 
             Time.timeScale = 1;
 
-            yield return GetComponent<LoadingScreen>().Show(loadOperations);
+            yield return GetComponent<LoadingScreenAnimator>().Show(loadOperations);
 
-            LoadingScreenHidden?.Invoke();
+            OnHidden?.Invoke();
 
             IsLoading = false;
         }

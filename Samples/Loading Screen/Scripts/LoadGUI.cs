@@ -1,4 +1,4 @@
-using Slimer37.SceneLoading;
+using Slimer37.LoadingScreen;
 using UnityEngine;
 
 public class LoadGUI : MonoBehaviour
@@ -20,11 +20,11 @@ public class LoadGUI : MonoBehaviour
 
     private void OnGUI()
     {
-        if (SceneLoader.Current.IsLoading) return;
+        if (LoadingScreen.Current.IsLoading) return;
 
         if (GUILayout.Button("Test"))
         {
-            SceneLoader.Current.LoadWithLoadingScreen(new ILoadOperation[] { new FakeLoadOperation(5f) });
+            LoadingScreen.Current.LoadWithLoadingScreen(new ILoadOperation[] { new FakeLoadOperation(5f) });
         }
     }
 }

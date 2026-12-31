@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-namespace Slimer37.SceneLoading
+namespace Slimer37.LoadingScreen
 {
     public interface ILoadOperation
     {
@@ -9,7 +9,7 @@ namespace Slimer37.SceneLoading
         float PercentComplete { get; }
     }
 
-    public partial class SceneLoader
+    public partial class LoadingScreen
     {
 #if UNITY_ADDRESSABLES
         private class AsyncOperationHandleWrapper : ILoadOperation

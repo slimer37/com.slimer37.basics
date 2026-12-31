@@ -1,7 +1,7 @@
 #if UNITY_ADDRESSABLES
 using UnityEngine.AddressableAssets;
 
-namespace Slimer37.SceneLoading
+namespace Slimer37.LoadingScreen
 {
     [System.Serializable]
     public class SceneAssetReference : AssetReference

@@ -4,9 +4,9 @@ using Slimer37.UI;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Slimer37.SceneLoading
+namespace Slimer37.LoadingScreen
 {
-    internal class LoadingScreen : PanelConsumer
+    internal class LoadingScreenAnimator : PanelConsumer
     {
         private ProgressBar _loadingBar;
         private Label _label;
@@ -35,7 +35,7 @@ namespace Slimer37.SceneLoading
 
             SetProgress(0f);
 
-            yield return new WaitForSeconds(SceneLoaderSettings.Instance.MinimumDuration);
+            yield return new WaitForSeconds(LoadingScreenSettings.Instance.MinimumDuration);
             yield return new WaitUntil(() => _trackedOperations.All(op => op.IsDone));
 
             SetProgress(1f);
@@ -44,7 +44,7 @@ namespace Slimer37.SceneLoading
 
             currentRootElement.SetCheckedPseudoState(true);
 
-            yield return new WaitForSeconds(SceneLoaderSettings.Instance.OutTransitionDuration);
+            yield return new WaitForSeconds(LoadingScreenSettings.Instance.OutTransitionDuration);
 
             this.SetVisible(false);
         }
@@ -68,7 +68,7 @@ namespace Slimer37.SceneLoading
         private void SetProgress(float progress)
         {
             _loadingBar.value = progress;
-            _label.text = string.Format(SceneLoaderSettings.Instance.ProgressFormat, progress * 100f);
+            _label.text = string.Format(LoadingScreenSettings.Instance.ProgressFormat, progress * 100f);
         }
     }
 }

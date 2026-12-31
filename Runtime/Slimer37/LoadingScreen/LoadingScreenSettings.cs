@@ -3,27 +3,27 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Slimer37.SceneLoading
+namespace Slimer37.LoadingScreen
 {
-    internal class SceneLoaderSettings : ScriptableObject
+    internal class LoadingScreenSettings : ScriptableObject
     {
-        public static SceneLoaderSettings Instance
+        public static LoadingScreenSettings Instance
         {
             get
             {
                 if (s_loadedInstance) return s_loadedInstance;
 
-                return s_loadedInstance = Resources.Load<SceneLoaderSettings>("Loading Screen Settings");
+                return s_loadedInstance = Resources.Load<LoadingScreenSettings>("Loading Screen Settings");
             }
         }
 
-        [field: SerializeField] public VisualTreeAsset LoadingScreenDocument { get; private set; }
-        [field: SerializeField] public PanelSettings LoadingScreenPanel { get; private set; }
+        [field: SerializeField] public VisualTreeAsset Document { get; private set; }
+        [field: SerializeField] public PanelSettings Panel { get; private set; }
         [field: SerializeField] public float MinimumDuration { get; set; } = 0.25f;
         [field: SerializeField] public float OutTransitionDuration { get; set; } = 0.25f;
         [field: SerializeField] public string ProgressFormat { get; set; } = "{0:N0}%";
 
-        private static SceneLoaderSettings s_loadedInstance;
+        private static LoadingScreenSettings s_loadedInstance;
 
         private bool Require(Object value, string label)
         {
@@ -36,8 +36,8 @@ namespace Slimer37.SceneLoading
 
         public bool CheckValid()
         {
-            return Require(LoadingScreenDocument, nameof(LoadingScreenDocument)) &
-                   Require(LoadingScreenPanel, nameof(LoadingScreenPanel));
+            return Require(Document, nameof(Document)) &
+                   Require(Panel, nameof(Panel));
         }
 
 #if UNITY_EDITOR
@@ -48,9 +48,9 @@ namespace Slimer37.SceneLoading
         [InitializeOnLoadMethod]
         private static void CreateIfDoesntExist()
         {
-            if (AssetDatabase.LoadAssetAtPath<SceneLoaderSettings>(SettingsAssetPath)) return;
+            if (AssetDatabase.LoadAssetAtPath<LoadingScreenSettings>(SettingsAssetPath)) return;
 
-            SceneLoaderSettings settingsObject = CreateInstance<SceneLoaderSettings>();
+            LoadingScreenSettings settingsObject = CreateInstance<LoadingScreenSettings>();
             Directory.CreateDirectory(Path.GetDirectoryName(SettingsAssetPath));
             AssetDatabase.CreateAsset(settingsObject, SettingsAssetPath);
             AssetDatabase.SaveAssets();
@@ -58,8 +58,8 @@ namespace Slimer37.SceneLoading
 
         private void Reset()
         {
-            LoadingScreenDocument = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DefaultLoadingScreenDocumentPath);
-            LoadingScreenPanel = AssetDatabase.LoadAssetAtPath<PanelSettings>(DefaultLoadingScreenPanelPath);
+            Document = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DefaultLoadingScreenDocumentPath);
+            Panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(DefaultLoadingScreenPanelPath);
         }
 #endif
     }
