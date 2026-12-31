@@ -25,7 +25,7 @@ namespace Slimer37.SettingsObject
 
             if (attribute == null)
             {
-                Debug.LogError($"{type.Name} requires an {nameof(CreateResourceAttribute)}.");
+                Debug.LogError($"{type.Name} requires {nameof(CreateResourceAttribute)}.");
                 return;
             }
 
