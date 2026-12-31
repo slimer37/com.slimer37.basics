@@ -1,7 +1,10 @@
 using Slimer37.SettingsObject;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 namespace Slimer37.LoadingScreen
 {
@@ -30,8 +33,10 @@ namespace Slimer37.LoadingScreen
         }
 
 #if UNITY_EDITOR
-        private const string DefaultLoadingScreenDocumentPath = "Packages/com.slimer37.basics/Runtime/UI/Default Loading Screen.uxml";
-        private const string DefaultLoadingScreenPanelPath = "Packages/com.slimer37.basics/Runtime/UI/Default Loading Screen Panel.asset";
+        private const string DefaultLoadingScreenDocumentPath =
+            "Packages/com.slimer37.basics/Runtime/UI/Default Loading Screen.uxml";
+        private const string DefaultLoadingScreenPanelPath =
+            "Packages/com.slimer37.basics/Runtime/UI/Default Loading Screen Panel.asset";
 
         private void Reset()
         {
