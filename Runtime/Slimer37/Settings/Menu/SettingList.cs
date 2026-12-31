@@ -3,17 +3,22 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
+#if UNITY_EDITOR
+using System.IO;
+using UnityEditor;
+#endif
+
 namespace Slimer37.Basics.Settings.Menu
 {
-    [CreateAssetMenu(fileName = "New Setting List", menuName = "Settings/Setting List")]
     public class SettingList : ScriptableObject
     {
-        [SerializeField, FormerlySerializedAs("_categories")] private Category[] _column1;
+        [SerializeField, FormerlySerializedAs("_categories")]
+        private Category[] _column1;
         [SerializeField] private Category[] _column2;
 
         public IEnumerable<Category> CategoriesColumn1 => _column1;
         public IEnumerable<Category> CategoriesColumn2 => _column2;
-        
+
         [Serializable]
         public class Category
         {
@@ -41,6 +46,21 @@ namespace Slimer37.Basics.Settings.Menu
             FloatSlider,
             IntSlider
         }
+
+#if UNITY_EDITOR
+        private const string SettingsAssetPath = "Assets/Resources/Settings List.asset";
+
+        [InitializeOnLoadMethod]
+        private static void CreateIfDoesntExist()
+        {
+            if (AssetDatabase.LoadAssetAtPath<SettingList>(SettingsAssetPath)) return;
+
+            SettingList settingsObject = CreateInstance<SettingList>();
+            Directory.CreateDirectory(Path.GetDirectoryName(SettingsAssetPath));
+            AssetDatabase.CreateAsset(settingsObject, SettingsAssetPath);
+            AssetDatabase.SaveAssets();
+        }
+#endif
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void SetDefaults()
