@@ -4,20 +4,20 @@ using UnityEngine;
 
 namespace Slimer37.SettingsObject
 {
-    public class AutoCreateResourceAttribute : Attribute
+    public class CreateResourceAttribute : Attribute
     {
         private readonly string _resourceName;
 
         public string GetAssetPath() => $"Assets/Resources/{_resourceName}.asset";
         public string GetResourcesPath() => _resourceName;
 
-        public AutoCreateResourceAttribute(string resourceName)
+        public CreateResourceAttribute(string resourceName)
         {
             _resourceName = resourceName;
         }
     }
 
-    public abstract class AutoScriptableObject<TSelf> : ScriptableObject where TSelf : AutoScriptableObject<TSelf>
+    public abstract class ScriptableSingleton<TSelf> : ScriptableObject where TSelf : ScriptableSingleton<TSelf>
     {
         private static TSelf s_loadedInstance;
 
@@ -28,7 +28,7 @@ namespace Slimer37.SettingsObject
                 if (s_loadedInstance) return s_loadedInstance;
 
                 return s_loadedInstance =
-                    Resources.Load<TSelf>(typeof(TSelf).GetCustomAttribute<AutoCreateResourceAttribute>().GetResourcesPath());
+                    Resources.Load<TSelf>(typeof(TSelf).GetCustomAttribute<CreateResourceAttribute>().GetResourcesPath());
             }
         }
     }

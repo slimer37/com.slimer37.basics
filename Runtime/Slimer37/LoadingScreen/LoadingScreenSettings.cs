@@ -1,4 +1,3 @@
-using System.IO;
 using Slimer37.SettingsObject;
 using UnityEditor;
 using UnityEngine;
@@ -6,8 +5,8 @@ using UnityEngine.UIElements;
 
 namespace Slimer37.LoadingScreen
 {
-    [AutoCreateResource("Loading Screen Settings")]
-    internal class LoadingScreenSettings : AutoScriptableObject<LoadingScreenSettings>
+    [CreateResource("Loading Screen Settings")]
+    internal class LoadingScreenSettings : SettingsObject.ScriptableSingleton<LoadingScreenSettings>
     {
         [field: SerializeField] public VisualTreeAsset Document { get; private set; }
         [field: SerializeField] public PanelSettings Panel { get; private set; }

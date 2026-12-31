@@ -7,13 +7,13 @@ using UnityEditor;
 
 namespace Slimer37.SettingsObject
 {
-    public class AutoCreateScriptableObjects
+    public static class AutoCreateScriptableObjects
     {
         [MenuItem("Assets/Slimer37/Recreate Settings Objects", false, 212)]
         [InitializeOnLoadMethod]
         private static void AutoCreateAll()
         {
-            foreach (Type scriptableObjectType in TypeCache.GetTypesDerivedFrom(typeof(AutoScriptableObject<>)))
+            foreach (Type scriptableObjectType in TypeCache.GetTypesDerivedFrom(typeof(ScriptableSingleton<>)))
             {
                 CreateIfDoesntExist(scriptableObjectType);
             }
@@ -21,11 +21,11 @@ namespace Slimer37.SettingsObject
 
         private static void CreateIfDoesntExist(Type type)
         {
-            AutoCreateResourceAttribute attribute = type.GetCustomAttribute<AutoCreateResourceAttribute>();
+            CreateResourceAttribute attribute = type.GetCustomAttribute<CreateResourceAttribute>();
 
             if (attribute == null)
             {
-                Debug.LogError($"{type.Name} requires an {nameof(AutoCreateResourceAttribute)}.");
+                Debug.LogError($"{type.Name} requires an {nameof(CreateResourceAttribute)}.");
                 return;
             }
 
