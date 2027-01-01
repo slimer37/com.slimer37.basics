@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace Slimer37.SettingsObject
 {
+    [AttributeUsage(AttributeTargets.Class)]
     public class CreateResourceAttribute : Attribute
     {
         private readonly string _resourceName;
