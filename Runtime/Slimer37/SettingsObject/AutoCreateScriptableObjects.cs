@@ -9,17 +9,28 @@ namespace Slimer37.SettingsObject
 {
     public static class AutoCreateScriptableObjects
     {
+        private const string MainResourcePath = "Assets/Resources/" + MainSettingsObject.MainResourcePath + ".asset";
+
         [MenuItem("Assets/Slimer37/Recreate Settings Objects", false, 212)]
         [InitializeOnLoadMethod]
         private static void AutoCreateAll()
         {
+            MainSettingsObject obj = AssetDatabase.LoadAssetAtPath<MainSettingsObject>(MainResourcePath);
+
+            if (!obj)
+            {
+                obj = ScriptableObject.CreateInstance<MainSettingsObject>();
+                Directory.CreateDirectory(Path.GetDirectoryName(MainResourcePath));
+                AssetDatabase.CreateAsset(obj, MainResourcePath);
+            }
+
             foreach (Type scriptableObjectType in TypeCache.GetTypesDerivedFrom(typeof(ScriptableSingleton<>)))
             {
-                CreateIfDoesntExist(scriptableObjectType);
+                CreateIfDoesntExist(scriptableObjectType, obj);
             }
         }
 
-        private static void CreateIfDoesntExist(Type type)
+        private static void CreateIfDoesntExist(Type type, MainSettingsObject mainObject)
         {
             CreateResourceAttribute attribute = type.GetCustomAttribute<CreateResourceAttribute>();
 
@@ -29,14 +40,14 @@ namespace Slimer37.SettingsObject
                 return;
             }
 
-            string assetPath = attribute.GetAssetPath();
-
-            if (AssetDatabase.LoadAssetAtPath(assetPath, type)) return;
+            if (AssetDatabase.LoadAssetAtPath(MainResourcePath, type)) return;
 
             ScriptableObject newObject = ScriptableObject.CreateInstance(type);
-            Directory.CreateDirectory(Path.GetDirectoryName(assetPath));
-            AssetDatabase.CreateAsset(newObject, assetPath);
+            newObject.name = attribute.GetResourceName();
+            
+            AssetDatabase.AddObjectToAsset(newObject, mainObject);
             AssetDatabase.SaveAssets();
+            AssetDatabase.ImportAsset(MainResourcePath);
         }
     }
 }
