@@ -33,15 +33,15 @@ namespace Slimer37.LoadingScreen
         }
 
 #if UNITY_EDITOR
-        private const string DefaultLoadingScreenDocumentPath =
+        private const string DefaultDocumentPath =
             "Packages/com.slimer37.basics/Runtime/UI/Default Loading Screen.uxml";
-        private const string DefaultLoadingScreenPanelPath =
+        private const string DefaultPanelSettingsPath =
             "Packages/com.slimer37.basics/Runtime/UI/Default Loading Screen Panel.asset";
 
         private void Reset()
         {
-            Document = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DefaultLoadingScreenDocumentPath);
-            Panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(DefaultLoadingScreenPanelPath);
+            Document = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DefaultDocumentPath);
+            Panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(DefaultPanelSettingsPath);
             AssetDatabase.SaveAssetIfDirty(this);
         }
 #endif
