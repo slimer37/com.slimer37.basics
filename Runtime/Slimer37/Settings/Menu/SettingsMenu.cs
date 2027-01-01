@@ -6,7 +6,6 @@ namespace Slimer37.Settings.Menu
 {
     public class SettingsMenu : MonoBehaviour
     {
-        [SerializeField] private SettingList _settingList;
         [SerializeField] private string _title = "Settings";
 
         private Action _onResetPrefs;
@@ -16,7 +15,7 @@ namespace Slimer37.Settings.Menu
             Generate(GetComponent<UIDocument>());
         }
 
-        private void AddCategory(VisualElement container, SettingList.Category category)
+        private void AddCategory(VisualElement container, SettingsConfig.Category category)
         {
             Label header = new(category.Header);
 
@@ -24,13 +23,13 @@ namespace Slimer37.Settings.Menu
 
             container.Add(header);
 
-            foreach (SettingList.Setting setting in category.Settings)
+            foreach (SettingsConfig.Setting setting in category.Settings)
             {
                 SettingControl control = setting.Type switch
                 {
-                    SettingList.SettingType.Toggle => new ToggleSetting(setting),
-                    SettingList.SettingType.FloatSlider => new FloatSliderSetting(setting),
-                    SettingList.SettingType.IntSlider => new IntSliderSetting(setting),
+                    SettingsConfig.SettingType.Toggle => new ToggleSetting(setting),
+                    SettingsConfig.SettingType.FloatSlider => new FloatSliderSetting(setting),
+                    SettingsConfig.SettingType.IntSlider => new IntSliderSetting(setting),
                     _ => throw new Exception("Unrecognized setting type.")
                 };
 
@@ -47,14 +46,14 @@ namespace Slimer37.Settings.Menu
 
             VisualElement column1Container = new() { name = "column-1" };
 
-            foreach (SettingList.Category category in _settingList.CategoriesColumn1)
+            foreach (SettingsConfig.Category category in SettingsConfig.Instance.CategoriesColumn1)
             {
                 AddCategory(column1Container, category);
             }
 
             VisualElement column2Container = new() { name = "column-2" };
 
-            foreach (SettingList.Category category in _settingList.CategoriesColumn2)
+            foreach (SettingsConfig.Category category in SettingsConfig.Instance.CategoriesColumn2)
             {
                 AddCategory(column2Container, category);
             }

@@ -4,9 +4,9 @@ namespace Slimer37.Settings.Menu
 {
     public abstract class SettingControl
     {
-        public SettingList.Setting Setting { get; }
+        public SettingsConfig.Setting Setting { get; }
 
-        public SettingControl(SettingList.Setting setting)
+        public SettingControl(SettingsConfig.Setting setting)
         {
             Setting = setting;
         }

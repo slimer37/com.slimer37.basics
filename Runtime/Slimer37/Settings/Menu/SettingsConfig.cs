@@ -4,10 +4,12 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Slimer37.SettingsObject;
 
 namespace Slimer37.Settings.Menu
 {
-    public class SettingList : ScriptableObject
+    [CreateResource("Settings Config")]
+    public class SettingsConfig : SettingsObject.ScriptableSingleton<SettingsConfig>
     {
         [SerializeField, FormerlySerializedAs("_categories")]
         private Category[] _column1;
@@ -50,9 +52,9 @@ namespace Slimer37.Settings.Menu
         [InitializeOnLoadMethod]
         private static void CreateIfDoesntExist()
         {
-            if (AssetDatabase.LoadAssetAtPath<SettingList>(SettingsAssetPath)) return;
+            if (AssetDatabase.LoadAssetAtPath<SettingsConfig>(SettingsAssetPath)) return;
 
-            SettingList settingsObject = CreateInstance<SettingList>();
+            SettingsConfig settingsObject = CreateInstance<SettingsConfig>();
             Directory.CreateDirectory(Path.GetDirectoryName(SettingsAssetPath));
             AssetDatabase.CreateAsset(settingsObject, SettingsAssetPath);
             AssetDatabase.SaveAssets();
@@ -62,7 +64,7 @@ namespace Slimer37.Settings.Menu
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void SetDefaults()
         {
-            foreach (Category category in Resources.Load<SettingList>("Settings List")._column1)
+            foreach (Category category in Resources.Load<SettingsConfig>("Settings List")._column1)
             {
                 foreach (Setting setting in category.Settings)
                 {

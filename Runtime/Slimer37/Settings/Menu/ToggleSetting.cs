@@ -5,7 +5,7 @@ namespace Slimer37.Settings.Menu
 {
     public class ToggleSetting : SettingControl
     {
-        public ToggleSetting(SettingList.Setting setting) : base(setting) { }
+        public ToggleSetting(SettingsConfig.Setting setting) : base(setting) { }
 
         private Toggle _toggle;
 

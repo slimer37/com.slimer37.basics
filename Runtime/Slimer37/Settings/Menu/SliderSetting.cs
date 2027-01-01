@@ -8,7 +8,7 @@ namespace Slimer37.Settings.Menu
         where TSlider : BaseSlider<TValueType>, new()
         where TValueType : IComparable<TValueType>, IFormattable
     {
-        protected SliderSetting(SettingList.Setting setting) : base(setting)
+        protected SliderSetting(SettingsConfig.Setting setting) : base(setting)
         {
             if (typeof(TSlider) != typeof(Slider) && typeof(TSlider) != typeof(SliderInt))
             {

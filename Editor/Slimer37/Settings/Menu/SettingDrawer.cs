@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Slimer37.Settings.Menu.Editor
 {
-    [CustomPropertyDrawer(typeof(SettingList.Setting))]
+    [CustomPropertyDrawer(typeof(SettingsConfig.Setting))]
     public class SettingDrawer : PropertyDrawer
     {
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
@@ -35,15 +35,15 @@ namespace Slimer37.Settings.Menu.Editor
             EditorGUILayout.PropertyField(keyProp);
             EditorGUILayout.PropertyField(typeProp);
 
-            SettingList.SettingType type = (SettingList.SettingType)typeProp.enumValueIndex;
+            SettingsConfig.SettingType type = (SettingsConfig.SettingType)typeProp.enumValueIndex;
 
-            if (type == SettingList.SettingType.Toggle)
+            if (type == SettingsConfig.SettingType.Toggle)
             {
                 EditorGUILayout.PropertyField(defaultToggleValueProp);
             }
             else
             {
-                if (type == SettingList.SettingType.IntSlider)
+                if (type == SettingsConfig.SettingType.IntSlider)
                 {
                     int currentValue = Mathf.RoundToInt(defaultFloatValueProp.floatValue);
                     defaultFloatValueProp.floatValue = EditorGUILayout.IntField(defaultFloatValueProp.displayName, currentValue);

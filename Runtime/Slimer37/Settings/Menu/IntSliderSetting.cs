@@ -5,7 +5,7 @@ namespace Slimer37.Settings.Menu
 {
     public sealed class IntSliderSetting : SliderSetting<SliderInt, int>
     {
-        public IntSliderSetting(SettingList.Setting setting) : base(setting) { }
+        public IntSliderSetting(SettingsConfig.Setting setting) : base(setting) { }
 
         protected override void OnPrefChanged(int value)
         {
