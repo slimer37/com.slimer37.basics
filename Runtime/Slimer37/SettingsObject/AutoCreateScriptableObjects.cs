@@ -9,28 +9,22 @@ namespace Slimer37.SettingsObject
 {
     public static class AutoCreateScriptableObjects
     {
-        private const string MainResourcePath = "Assets/Resources/" + MainSettingsObject.MainResourcePath + ".asset";
+        private const string ResourceDirectory = "Assets/Resources/";
+
 
         [MenuItem("Assets/Slimer37/Recreate Settings Objects", false, 212)]
         [InitializeOnLoadMethod]
         private static void AutoCreateAll()
         {
-            MainSettingsObject obj = AssetDatabase.LoadAssetAtPath<MainSettingsObject>(MainResourcePath);
-
-            if (!obj)
-            {
-                obj = ScriptableObject.CreateInstance<MainSettingsObject>();
-                Directory.CreateDirectory(Path.GetDirectoryName(MainResourcePath));
-                AssetDatabase.CreateAsset(obj, MainResourcePath);
-            }
+            Directory.CreateDirectory(Path.Combine(ResourceDirectory, CreateResourceAttribute.ResourceSubdirectory));
 
             foreach (Type scriptableObjectType in TypeCache.GetTypesDerivedFrom(typeof(ScriptableSingleton<>)))
             {
-                CreateIfDoesntExist(scriptableObjectType, obj);
+                CreateIfDoesntExist(scriptableObjectType);
             }
         }
 
-        private static void CreateIfDoesntExist(Type type, MainSettingsObject mainObject)
+        private static void CreateIfDoesntExist(Type type)
         {
             CreateResourceAttribute attribute = type.GetCustomAttribute<CreateResourceAttribute>();
 
@@ -40,14 +34,14 @@ namespace Slimer37.SettingsObject
                 return;
             }
 
-            if (AssetDatabase.LoadAssetAtPath(MainResourcePath, type)) return;
+            string assetPath = Path.Combine(ResourceDirectory, attribute.GetResourceLocation()) + ".asset";
+
+            if (AssetDatabase.LoadAssetAtPath(assetPath, type)) return;
 
             ScriptableObject newObject = ScriptableObject.CreateInstance(type);
-            newObject.name = attribute.GetResourceName();
-            
-            AssetDatabase.AddObjectToAsset(newObject, mainObject);
+
+            AssetDatabase.CreateAsset(newObject, assetPath);
             AssetDatabase.SaveAssets();
-            AssetDatabase.ImportAsset(MainResourcePath);
         }
     }
 }

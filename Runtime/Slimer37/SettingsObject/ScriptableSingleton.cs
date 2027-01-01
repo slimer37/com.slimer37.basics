@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Reflection;
 using UnityEngine;
 
 namespace Slimer37.SettingsObject
@@ -6,8 +8,9 @@ namespace Slimer37.SettingsObject
     public class CreateResourceAttribute : Attribute
     {
         private readonly string _resourceName;
+        internal const string ResourceSubdirectory = "Slimer37";
 
-        public string GetResourceName() => _resourceName;
+        public string GetResourceLocation() => Path.Combine(ResourceSubdirectory, _resourceName);
 
         public CreateResourceAttribute(string resourceName)
         {
@@ -26,7 +29,7 @@ namespace Slimer37.SettingsObject
                 if (s_loadedInstance) return s_loadedInstance;
 
                 return s_loadedInstance =
-                    Resources.Load<TSelf>(MainSettingsObject.MainResourcePath);
+                    Resources.Load<TSelf>(typeof(TSelf).GetCustomAttribute<CreateResourceAttribute>().GetResourceLocation());
             }
         }
     }
