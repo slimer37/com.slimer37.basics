@@ -1,0 +1,7 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Packages/com.slimer37.basics/Runtime/UI/Default%20Pause%20Menu%20Styles.uss?fileID=7433441132597879392&amp;guid=2c2f6c9c1f3852c448778cf2f90b9273&amp;type=3#Default Pause Menu Styles"/>
+    <ui:VisualElement name="panel">
+        <ui:Label text="Paused" name="title"/>
+        <ui:VisualElement name="button-container"/>
+    </ui:VisualElement>
+</ui:UXML>

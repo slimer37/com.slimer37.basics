@@ -1,0 +1,27 @@
+:root {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+#panel {
+    min-width: 200px;
+    margin: auto;
+}
+
+.menu-button {
+    margin-bottom: 30px;
+}
+
+.resume-button {
+
+}
+
+#title {
+    color: white;
+    font-size: 36px;
+    -unity-font-style: bold;
+
+    margin-bottom: 20px;
+}
+
+#button-container {
+}
