@@ -11,7 +11,6 @@ namespace Slimer37.SettingsObject
     {
         private const string ResourceDirectory = "Assets/Resources/";
 
-
         [MenuItem("Assets/Slimer37/Recreate Settings Objects", false, 212)]
         [InitializeOnLoadMethod]
         private static void AutoCreateAll()
