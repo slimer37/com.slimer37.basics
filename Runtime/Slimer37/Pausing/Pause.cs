@@ -1,137 +1,43 @@
 using System;
-using Slimer37.UI;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
-#if FMOD_UNITY
-using FMODUnity;
-#endif
 
 namespace Slimer37.Pausing
 {
-    public class Pause : MonoBehaviour
+    public static class Pause
     {
-        [SerializeField] private PauseMenu PauseMenu;
-        [SerializeField] private InputAction _pauseAction;
-
         public static event Action<bool> Paused;
 
-        private bool _cursorVisible;
-        private CursorLockMode _cursorLockState;
+        private static bool s_isPaused;
+        private static bool s_canPause;
 
-        private bool _pausedByDefocus;
-
-        public static bool IsPaused { get; private set; }
-
-        private static Pause s_instance;
-
-        private void Awake()
+        public static bool IsPaused
         {
-            s_instance = this;
-
-            IsPaused = false;
-
-            SceneManager.sceneLoaded += ResetOnSceneLoad;
+            get => s_isPaused;
+            set => SetPaused(value);
         }
 
-        private void PauseEvents(bool paused)
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Init()
         {
-#if FMOD_UNITY
-            if (RuntimeManager.StudioSystem.getBus("bus:/Gameplay", out FMOD.Studio.Bus bus) == FMOD.RESULT.OK)
-            {
-                bus.setPaused(paused);
-            }
-#endif
+            Paused = null;
+            s_isPaused = false;
+            s_canPause = true;
         }
 
-        private void ResetOnSceneLoad(Scene scene, LoadSceneMode mode)
+        public static void SetEnabled(bool enable) => s_canPause = enable;
+
+        private static void SetPaused(bool pause)
         {
-            if (mode != LoadSceneMode.Single) return;
+            Debug.Log(pause);
+            if (s_isPaused == pause) return;
 
-            PauseEvents(false);
-        }
+            if (pause && !s_canPause) return;
 
-        private void Start()
-        {
-            PauseMenu.SetVisible(false);
-            PauseMenu.ResumeClicked += () => SetPaused(false);
-        }
+            s_isPaused = pause;
 
-        private void OnExit(InputAction.CallbackContext obj)
-        {
-            if (PauseMenu.CloseMenuOrSubMenu())
-            {
-                SetPaused(!IsPaused);
-            }
-        }
+            Time.timeScale = pause ? 0 : 1;
 
-        public static void SetEnabled(bool enable) => s_instance.enabled = enable;
-
-        private void OnEnable()
-        {
-            _pauseAction.performed += OnExit;
-            _pauseAction.Enable();
-        }
-
-        private void OnDisable()
-        {
-            _pauseAction.performed -= OnExit;
-            _pauseAction.Disable();
-        }
-
-        private void OnApplicationPause(bool pause)
-        {
-            SetPaused(pause, true);
-        }
-
-        private void SetPaused(bool pause, bool applicationPause = false)
-        {
-            var validPause = IsPaused != pause;
-
-            if (validPause && applicationPause)
-            {
-                validPause &= !pause && !_pausedByDefocus;
-
-                _pausedByDefocus = pause;
-            }
-
-            if (validPause)
-            {
-                IsPaused = pause;
-                PauseMenu.SetVisible(pause);
-
-                Time.timeScale = pause ? 0 : 1;
-
-                if (pause)
-                {
-                    RecordCursor();
-                }
-                else
-                {
-                    SetCursor();
-                }
-
-                Paused?.Invoke(pause);
-            }
-
-            // Always call including when pause state does not change;
-            // Counteracts auto-unpause when game is re-focused
-            PauseEvents(IsPaused);
-        }
-
-        private void RecordCursor()
-        {
-            _cursorVisible = Cursor.visible;
-            _cursorLockState = Cursor.lockState;
-
-            Cursor.visible = true;
-            Cursor.lockState = CursorLockMode.None;
-        }
-
-        private void SetCursor()
-        {
-            Cursor.visible = _cursorVisible;
-            Cursor.lockState = _cursorLockState;
+            Paused?.Invoke(pause);
         }
     }
 }

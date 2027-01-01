@@ -2,12 +2,13 @@ using System;
 using Slimer37.UI;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using Cursor = UnityEngine.Cursor;
 
 namespace Slimer37.Pausing
 {
-    [RequireComponent(typeof(UIDocument))]
-    public class PauseMenu : PanelConsumer
+    internal class PauseMenu : PanelConsumer
     {
         [Serializable]
         private class SubMenu
@@ -23,87 +24,137 @@ namespace Slimer37.Pausing
             public UnityEvent Click;
         }
 
-        [SerializeField] private StyleSheet _styleSheet;
         [SerializeField] private SubMenu[] _subMenus;
         [SerializeField] private ExtraButton[] _extraButtons;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Create()
+        {
+            GameObject obj = new("Pause Menu");
+
+            PanelRenderer rend = obj.AddComponent<PanelRenderer>();
+            rend.visualTreeAsset = PauseConfig.Instance.Document;
+            rend.panelSettings = PauseConfig.Instance.PanelSettings;
+
+            obj.AddComponent<PauseMenu>();
+
+            DontDestroyOnLoad(obj);
+        }
+
+        private bool _cursorVisible;
+        private CursorLockMode _cursorLockState;
+
         private SubMenu _activeSubMenu;
 
-        public UIDocument Document { get; private set; }
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            Pause.Paused += OnPause;
+            PauseConfig.Instance.PauseAction.performed += OnPauseAction;
+        }
 
-        internal event Action ResumeClicked;
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+            Pause.Paused -= OnPause;
+            PauseConfig.Instance.PauseAction.performed -= OnPauseAction;
+        }
 
-        public bool CloseMenuOrSubMenu()
+        private void OnPauseAction(InputAction.CallbackContext ctx)
+        {
+            if (Pause.IsPaused)
+            {
+                if (CloseMenuOrSubMenu())
+                {
+                    Pause.IsPaused = false;
+                }
+            }
+            else
+            {
+                Pause.IsPaused = true;
+            }
+        }
+
+        private void OnPause(bool paused)
+        {
+            this.SetVisible(paused);
+
+            if (paused) FreeCursor();
+            else RestoreCursor();
+        }
+
+        private bool CloseMenuOrSubMenu()
         {
             if (_activeSubMenu != null && _activeSubMenu.Renderer.enabled)
             {
                 _activeSubMenu.Renderer.enabled = false;
                 _activeSubMenu = null;
-                
+
                 return false;
             }
 
-            this.SetVisible(false);
             return true;
+        }
+
+        private void Resume()
+        {
+            Pause.IsPaused = false;
         }
 
         protected override void SetupUI(VisualElement root)
         {
-            root.Clear();
-            
-            root.styleSheets.Add(_styleSheet);
+            VisualElement buttonContainer = root.Q("button-container");
 
-            VisualElement container = new() { name = "panel" };
-            
-            root.Add(container);
-
-            Label title = new("Paused") { name = "title" };
-            
-            container.Add(title);
-
-            VisualElement buttonContainer = new() { name = "button-container" };
-            
-            container.Add(buttonContainer);
-            
-            foreach (SubMenu subMenu in _subMenus)
-            {
-                Button menuButton = new() { text = subMenu.Label };
-                
-                menuButton.AddToClassList("menu-button");
-
-                menuButton.clicked += () =>
-                {
-                    subMenu.Renderer.enabled = true;
-                    _activeSubMenu = subMenu;
-                };
-                
-                buttonContainer.Add(menuButton);
-            }
-            
-            foreach (ExtraButton extraButton in _extraButtons)
-            {
-                Button menuButton = new() { text = extraButton.Label };
-                
-                menuButton.AddToClassList("menu-button");
-
-                menuButton.clicked += () => extraButton.Click?.Invoke();
-                
-                buttonContainer.Add(menuButton);
-            }
+            // foreach (SubMenu subMenu in _subMenus)
+            // {
+            //     Button menuButton = new() { text = subMenu.Label };
+            //     
+            //     menuButton.AddToClassList("menu-button");
+            //
+            //     menuButton.clicked += () =>
+            //     {
+            //         subMenu.Renderer.enabled = true;
+            //         _activeSubMenu = subMenu;
+            //     };
+            //     
+            //     buttonContainer.Add(menuButton);
+            // }
+            //
+            // foreach (ExtraButton extraButton in _extraButtons)
+            // {
+            //     Button menuButton = new() { text = extraButton.Label };
+            //     
+            //     menuButton.AddToClassList("menu-button");
+            //
+            //     menuButton.clicked += () => extraButton.Click?.Invoke();
+            //     
+            //     buttonContainer.Add(menuButton);
+            // }
 
             Button resumeButton = new() { text = "Resume" };
-            
+
             resumeButton.AddToClassList("resume-button");
 
-            resumeButton.clicked += () =>
-            {
-                this.SetVisible(false);
-                ResumeClicked?.Invoke();
-            };
-            
+            resumeButton.clicked += Resume;
+
             buttonContainer.Add(resumeButton);
-            
-            this.SetVisible(false);
+
+            root.visible = false;
+        }
+
+        private void FreeCursor()
+        {
+            _cursorVisible = Cursor.visible;
+            _cursorLockState = Cursor.lockState;
+
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+        }
+
+        private void RestoreCursor()
+        {
+            Cursor.visible = _cursorVisible;
+            Cursor.lockState = _cursorLockState;
         }
     }
 }
