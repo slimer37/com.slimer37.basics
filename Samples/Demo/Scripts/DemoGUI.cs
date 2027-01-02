@@ -1,96 +1,96 @@
 using Slimer37.LoadingScreen;
 using Slimer37.Pausing;
 using UnityEngine;
-
-#if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
-#endif
 
-public class DemoGUI : MonoBehaviour
+namespace Samples.Demo.Scripts
 {
-    private class FakeLoadOperation : ILoadOperation
+    public class DemoGUI : MonoBehaviour
     {
-        public bool IsDone => _cancelled || Time.time > _startTime + _duration;
-        public float PercentComplete => _cancelled ? 1f : Mathf.Clamp01((Time.time - _startTime) / _duration);
-
-        private readonly float _duration;
-        private readonly float _startTime;
-
-        private bool _cancelled;
-
-        public void Cancel() => _cancelled = true;
-
-        public FakeLoadOperation(float duration)
+        private class FakeLoadOperation : ILoadOperation
         {
-            _startTime = Time.time;
-            _duration = duration;
-            _cancelled = false;
-        }
-    }
+            public bool IsDone => _cancelled || Time.time > _startTime + _duration;
+            public float PercentComplete => _cancelled ? 1f : Mathf.Clamp01((Time.time - _startTime) / _duration);
 
-    private string _durationString = "";
-    private FakeLoadOperation _currentLoad;
+            private readonly float _duration;
+            private readonly float _startTime;
 
-    private Transform _sphere;
+            private bool _cancelled;
 
-    private void Awake()
-    {
-        _sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere).transform;
-    }
+            public void Cancel() => _cancelled = true;
 
-    private void OnGUI()
-    {
-        GUILayout.BeginArea(new Rect(20, 20, 200, 200));
-
-        GUILayout.Label($"Loading Screen Up: {LoadingScreen.Current.IsLoading}");
-        GUILayout.Label($"Paused: {Pause.IsPaused}");
-        GUILayout.Label($"Time Scale: {Time.timeScale}");
-
-        GUILayout.Space(10);
-
-        if (!LoadingScreen.Current.IsLoading)
-        {
-            if (GUILayout.Button("Test"))
+            public FakeLoadOperation(float duration)
             {
-                if (!float.TryParse(_durationString, out float duration))
+                _startTime = Time.time;
+                _duration = duration;
+                _cancelled = false;
+            }
+        }
+
+        private string _durationString = "";
+        private FakeLoadOperation _currentLoad;
+
+        private Transform _sphere;
+
+        private void Awake()
+        {
+            _sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere).transform;
+        }
+
+        private void OnGUI()
+        {
+            GUILayout.BeginArea(new Rect(20, 20, 200, 200));
+
+            GUILayout.Label($"Loading Screen Up: {LoadingScreen.Current.IsLoading}");
+            GUILayout.Label($"Paused: {Pause.IsPaused}");
+            GUILayout.Label($"Time Scale: {Time.timeScale}");
+
+            GUILayout.Space(10);
+
+            if (!LoadingScreen.Current.IsLoading)
+            {
+                if (GUILayout.Button("Test"))
                 {
-                    Debug.LogWarning("Enter a valid duration in seconds.");
-                    return;
+                    if (!float.TryParse(_durationString, out float duration))
+                    {
+                        Debug.LogWarning("Enter a valid duration in seconds.");
+                        return;
+                    }
+
+                    GUI.FocusControl(null);
+
+                    _currentLoad = new FakeLoadOperation(duration);
+                    LoadingScreen.Current.LoadWithLoadingScreen(new ILoadOperation[] { _currentLoad });
                 }
 
-                GUI.FocusControl(null);
-
-                _currentLoad = new FakeLoadOperation(duration);
-                LoadingScreen.Current.LoadWithLoadingScreen(new ILoadOperation[] { _currentLoad });
+                GUILayout.BeginHorizontal();
+                GUILayout.Label("Duration");
+                _durationString = GUILayout.TextField(_durationString);
+                GUILayout.EndHorizontal();
+            }
+            else
+            {
+                GUILayout.Label("Press space while loading screen is showing to instantly complete");
             }
 
-            GUILayout.BeginHorizontal();
-            GUILayout.Label("Duration");
-            _durationString = GUILayout.TextField(_durationString);
-            GUILayout.EndHorizontal();
+            GUILayout.EndArea();
         }
-        else
+
+        private void Update()
         {
-            GUILayout.Label("Press space while loading screen is showing to instantly complete");
-        }
-
-        GUILayout.EndArea();
-    }
-
-    private void Update()
-    {
-        _sphere.position = Vector3.right * (Mathf.Sin(Time.time) * 2.5f);
+            _sphere.position = Vector3.right * (Mathf.Sin(Time.time) * 2.5f);
 
 #if ENABLE_INPUT_SYSTEM
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            _currentLoad.Cancel();
-        }
+            if (Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+                _currentLoad.Cancel();
+            }
 #elif ENABLE_LEGACY_INPUT_MANAGER
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            _currentLoad.Cancel();
-        }
+            if (Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+                _currentLoad.Cancel();
+            }
 #endif
+        }
     }
 }
