@@ -14,6 +14,8 @@ namespace Slimer37.Settings.Menu
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Init()
         {
+            if (!SettingsConfig.Instance || !SettingsConfig.Instance.Enabled) return;
+
             Instance = PersistentMenuUtility.CreatePersistentMenuObject<SettingsMenu>(
                 "Settings Menu",
                 SettingsConfig.Instance);

@@ -8,7 +8,7 @@ namespace Slimer37.UI
     {
         protected PanelRenderer Panel { get; private set; }
 
-        protected bool InitializedPanel => _uiVersion > 0;
+        protected bool IsPanelInitialized => _uiVersion > 0;
 
         protected internal VisualElement currentRootElement;
 

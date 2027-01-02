@@ -15,8 +15,8 @@ namespace Slimer37.Settings.Menu
     [CreateResource("Settings Config")]
     public class SettingsConfig : SettingsObject.ScriptableSingleton<SettingsConfig>, IPanelRendererSettings
     {
-        [SerializeField]
-        private Category[] _column1;
+        [field: SerializeField] public bool Enabled { get; private set; } = true;
+        [SerializeField] private Category[] _column1;
         [SerializeField] private Category[] _column2;
 
         [field: Header("Panel Renderer")]

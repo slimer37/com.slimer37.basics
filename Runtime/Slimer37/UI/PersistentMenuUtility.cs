@@ -1,13 +1,18 @@
 using System;
+using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Object = UnityEngine.Object;
 
 namespace Slimer37.UI
 {
-    public static class PersistentMenuUtility
+    [AutoStaticsCleanup]
+    public static partial class PersistentMenuUtility
     {
         private static GameObject s_menuObjectParent;
+
+        private static readonly Dictionary<Type, Component> s_menus = new();
 
         private static void CreateParentIfDoesntExist()
         {
@@ -21,9 +26,9 @@ namespace Slimer37.UI
             Object.DontDestroyOnLoad(s_menuObjectParent);
         }
 
-        public static TMenu FindPersistentMenu<TMenu>()
+        public static TMenu FindPersistentMenu<TMenu>() where TMenu : Component
         {
-            return s_menuObjectParent.transform.GetComponentInChildren<TMenu>();
+            return s_menus.TryGetValue(typeof(TMenu), out Component c) ? (TMenu)c : null;
         }
 
         public static TMenu CreatePersistentMenuObject<TMenu>(string name, IPanelRendererSettings settings,
@@ -59,6 +64,8 @@ namespace Slimer37.UI
             renderer.panelSettings = panelSettings;
 
             TMenu component = hostObject.AddComponent<TMenu>();
+
+            s_menus.Add(typeof(TMenu), component);
 
             foreach (Type additionalComponent in additionalComponents)
             {

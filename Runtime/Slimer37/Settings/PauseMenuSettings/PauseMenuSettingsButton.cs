@@ -8,18 +8,17 @@ namespace Slimer37.Settings.PauseMenuSettings
     [Preserve]
     public class PauseMenuSettingsButton : IPauseMenuItem
     {
-        private SettingsMenu _menu;
-
         public string Label => "Settings";
 
         public PauseMenuSettingsButton()
         {
-            PersistentMenuUtility.FindPersistentMenu<SettingsMenu>().Close();
+            GetMenu()?.Close();
         }
 
-        public void OnClick(MenuStack pauseMenuStack)
-        {
-            PersistentMenuUtility.FindPersistentMenu<SettingsMenu>().Open(pauseMenuStack);
-        }
+        public bool ShouldInclude() => GetMenu();
+
+        public void OnClick(MenuStack pauseMenuStack) => GetMenu().Open(pauseMenuStack);
+
+        private static SettingsMenu GetMenu() => PersistentMenuUtility.FindPersistentMenu<SettingsMenu>();
     }
 }

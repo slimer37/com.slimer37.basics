@@ -25,6 +25,8 @@ namespace Slimer37.Pausing
         private bool _cursorVisible;
         private CursorLockMode _cursorLockState;
 
+        private VisualElement _buttonContainer;
+
         private readonly MenuStack _submenuStack = new();
 
         private void Start() => RegisterItems();
@@ -98,7 +100,7 @@ namespace Slimer37.Pausing
 
         protected override void SetupUI(VisualElement root)
         {
-            VisualElement buttonContainer = root.Q("button-container");
+            _buttonContainer = root.Q("button-container");
 
             foreach (IPauseMenuItem item in _items)
             {
@@ -106,9 +108,11 @@ namespace Slimer37.Pausing
 
                 menuButton.AddToClassList("menu-button");
 
+                menuButton.userData = item; 
+
                 menuButton.clicked += () => item.OnClick(_submenuStack);
 
-                buttonContainer.Add(menuButton);
+                _buttonContainer.Add(menuButton);
             }
 
             Button resumeButton = new() { text = "Resume" };
@@ -117,9 +121,24 @@ namespace Slimer37.Pausing
 
             resumeButton.clicked += Resume;
 
-            buttonContainer.Add(resumeButton);
+            _buttonContainer.Add(resumeButton);
 
             root.visible = false;
+        }
+
+        private void Update()
+        {
+            if (!IsPanelInitialized || !currentRootElement.visible) return;
+
+            foreach (VisualElement button in _buttonContainer.Children())
+            {
+                IPauseMenuItem item = (IPauseMenuItem)button.userData;
+
+                if (item == null) continue;
+
+                button.style.display = item.ShouldInclude() ? DisplayStyle.Flex : DisplayStyle.None;
+                button.enabledSelf = item.IsEnabled();
+            }
         }
 
         private void FreeCursor()
