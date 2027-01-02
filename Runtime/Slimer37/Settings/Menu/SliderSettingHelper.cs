@@ -26,19 +26,17 @@ namespace Slimer37.Settings.Menu
             };
 
             tracker.Add(highlightTracker);
-            
-            highlightTracker.style.width = dragger.transform.position.x;
-            highlightTracker.style.height = tracker.layout.height;
 
-            slider.RegisterValueChangedCallback(_ => {
-                highlightTracker.style.width = dragger.transform.position.x;
-                highlightTracker.style.height = tracker.layout.height;
-            });
+            UpdateTransform();
 
-            slider.RegisterCallback<GeometryChangedEvent>(_ => {
-                highlightTracker.style.width = dragger.transform.position.x;
+            slider.RegisterValueChangedCallback(_ => UpdateTransform());
+            slider.RegisterCallback<GeometryChangedEvent>(_ => UpdateTransform());
+
+            void UpdateTransform()
+            {
+                highlightTracker.style.width = dragger.resolvedStyle.translate.x;
                 highlightTracker.style.height = tracker.layout.height;
-            });
+            }
         }
     }
 }
