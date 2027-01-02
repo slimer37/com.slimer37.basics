@@ -39,6 +39,8 @@ namespace Samples.Demo.Scripts
 
         private void OnGUI()
         {
+            if (Pause.IsPaused) return;
+
             GUILayout.BeginArea(new Rect(20, 20, 200, 200));
 
             GUILayout.Label($"Loading Screen Up: {LoadingScreen.IsLoading}");
@@ -79,6 +81,8 @@ namespace Samples.Demo.Scripts
         private void Update()
         {
             _sphere.position = Vector3.right * (Mathf.Sin(Time.time) * 2.5f);
+
+            if (_currentLoad == null) return;
 
 #if ENABLE_INPUT_SYSTEM
             if (Keyboard.current.spaceKey.wasPressedThisFrame)
