@@ -33,13 +33,15 @@ namespace Slimer37.SettingsObject
                 return;
             }
 
-            string assetPath = Path.Combine(ResourceDirectory, attribute.GetResourceLocation()) + ".asset";
+            string resourcesLocation = attribute.GetResourceLocation();
 
-            if (AssetDatabase.LoadAssetAtPath(assetPath, type)) return;
+            if (Resources.Load(resourcesLocation, type)) return;
+
+            string defaultAssetPath = Path.Combine(ResourceDirectory, resourcesLocation) + ".asset";
 
             ScriptableObject newObject = ScriptableObject.CreateInstance(type);
 
-            AssetDatabase.CreateAsset(newObject, assetPath);
+            AssetDatabase.CreateAsset(newObject, defaultAssetPath);
             AssetDatabase.SaveAssets();
         }
     }
