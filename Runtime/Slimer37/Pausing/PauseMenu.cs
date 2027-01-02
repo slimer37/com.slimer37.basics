@@ -30,15 +30,10 @@ namespace Slimer37.Pausing
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Create()
         {
-            GameObject obj = new("Pause Menu");
-
-            PanelRenderer rend = obj.AddComponent<PanelRenderer>();
-            rend.visualTreeAsset = PauseConfig.Instance.Document;
-            rend.panelSettings = PauseConfig.Instance.PanelSettings;
-
-            obj.AddComponent<PauseMenu>();
-
-            DontDestroyOnLoad(obj);
+            PersistentMenuUtility.CreatePersistentMenuObject<PauseMenu>(
+                "Pause Menu",
+                PauseConfig.Instance.Document,
+                PauseConfig.Instance.PanelSettings);
         }
 
         private bool _cursorVisible;

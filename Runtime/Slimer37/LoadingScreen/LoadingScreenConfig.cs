@@ -1,4 +1,5 @@
 using Slimer37.SettingsObject;
+using Slimer37.UI;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -9,39 +10,25 @@ using UnityEditor;
 namespace Slimer37.LoadingScreen
 {
     [CreateResource("Loading Screen Config")]
-    internal class LoadingScreenConfig : SettingsObject.ScriptableSingleton<LoadingScreenConfig>
+    internal class LoadingScreenConfig : SettingsObject.ScriptableSingleton<LoadingScreenConfig>, IPanelRendererSettings
     {
         [field: SerializeField] public VisualTreeAsset Document { get; private set; }
-        [field: SerializeField] public PanelSettings Panel { get; private set; }
-        [field: SerializeField] public float MinimumDuration { get; set; } = 0.25f;
-        [field: SerializeField] public float OutTransitionDuration { get; set; } = 0.25f;
-        [field: SerializeField] public string ProgressFormat { get; set; } = "{0:N0}%";
-
-        private bool Require(Object value, string label)
-        {
-            if (value) return true;
-
-            Debug.LogError($"{label} is not assigned.", this);
-
-            return false;
-        }
-
-        public bool CheckValid()
-        {
-            return Require(Document, nameof(Document)) &
-                   Require(Panel, nameof(Panel));
-        }
+        [field: SerializeField] public int SortingOrder { get; private set; } = 100;
+        [field: SerializeField] public PanelSettings PanelSettings { get; private set; }
+        [field: SerializeField] public float MinimumDuration { get; private set; } = 0.25f;
+        [field: SerializeField] public float OutTransitionDuration { get; private set; } = 0.25f;
+        [field: SerializeField] public string ProgressFormat { get; private set; } = "{0:N0}%";
 
 #if UNITY_EDITOR
         private const string DefaultDocumentPath =
             "Packages/com.slimer37.basics/Runtime/UI/Default Loading Screen.uxml";
         private const string DefaultPanelSettingsPath =
-            "Packages/com.slimer37.basics/Runtime/UI/Default Loading Screen Panel.asset";
+            "Packages/com.slimer37.basics/Runtime/UI/Default Panel.asset";
 
         private void Reset()
         {
             Document = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DefaultDocumentPath);
-            Panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(DefaultPanelSettingsPath);
+            PanelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(DefaultPanelSettingsPath);
             AssetDatabase.SaveAssetIfDirty(this);
         }
 #endif

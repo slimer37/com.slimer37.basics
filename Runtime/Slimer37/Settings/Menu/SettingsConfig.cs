@@ -1,16 +1,24 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Slimer37.SettingsObject;
+using Slimer37.UI;
+using UnityEngine.UIElements;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 namespace Slimer37.Settings.Menu
 {
     [CreateResource("Settings Config")]
-    public class SettingsConfig : SettingsObject.ScriptableSingleton<SettingsConfig>
+    public class SettingsConfig : SettingsObject.ScriptableSingleton<SettingsConfig>, IPanelRendererSettings
     {
+        [field: SerializeField] public VisualTreeAsset Document { get; private set; }
+        [field: SerializeField] public int SortingOrder { get; private set; } = 1;
+        [field: SerializeField] public PanelSettings PanelSettings { get; private set; }
+
         [SerializeField, FormerlySerializedAs("_categories")]
         private Category[] _column1;
         [SerializeField] private Category[] _column2;
@@ -47,24 +55,23 @@ namespace Slimer37.Settings.Menu
         }
 
 #if UNITY_EDITOR
-        private const string SettingsAssetPath = "Assets/Resources/Settings List.asset";
+        private const string DefaultDocumentPath =
+            "Packages/com.slimer37.basics/Runtime/UI/Default Settings Menu.uxml";
+        private const string DefaultPanelSettingsPath =
+            "Packages/com.slimer37.basics/Runtime/UI/Default Panel.asset";
 
-        [InitializeOnLoadMethod]
-        private static void CreateIfDoesntExist()
+        private void Reset()
         {
-            if (AssetDatabase.LoadAssetAtPath<SettingsConfig>(SettingsAssetPath)) return;
-
-            SettingsConfig settingsObject = CreateInstance<SettingsConfig>();
-            Directory.CreateDirectory(Path.GetDirectoryName(SettingsAssetPath));
-            AssetDatabase.CreateAsset(settingsObject, SettingsAssetPath);
-            AssetDatabase.SaveAssets();
+            Document = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DefaultDocumentPath);
+            PanelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(DefaultPanelSettingsPath);
+            AssetDatabase.SaveAssetIfDirty(this);
         }
 #endif
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void SetDefaults()
         {
-            foreach (Category category in Resources.Load<SettingsConfig>("Settings List")._column1)
+            foreach (Category category in Instance._column1)
             {
                 foreach (Setting setting in category.Settings)
                 {

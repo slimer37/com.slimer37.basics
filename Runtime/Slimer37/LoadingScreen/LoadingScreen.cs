@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
+using Slimer37.UI;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
-using UnityEngine.UIElements;
 
 namespace Slimer37.LoadingScreen
 {
@@ -21,22 +21,10 @@ namespace Slimer37.LoadingScreen
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Init()
         {
-            LoadingScreenConfig config = LoadingScreenConfig.Instance;
-
-            if (!config.CheckValid()) return;
-
-            GameObject loadingScreenHostObject = new("Loading Screen");
-
-            DontDestroyOnLoad(loadingScreenHostObject);
-
-            PanelRenderer renderer = loadingScreenHostObject.AddComponent<PanelRenderer>();
-
-            renderer.visualTreeAsset = config.Document;
-            renderer.panelSettings = config.Panel;
-
-            Current = loadingScreenHostObject.AddComponent<LoadingScreen>();
-
-            loadingScreenHostObject.AddComponent<LoadingScreenAnimator>();
+            Current = PersistentMenuUtility.CreatePersistentMenuObject<LoadingScreen>(
+                "Loading Screen",
+                LoadingScreenConfig.Instance,
+                typeof(LoadingScreenAnimator));
         }
 
 #if UNITY_ADDRESSABLES
@@ -82,7 +70,9 @@ namespace Slimer37.LoadingScreen
 
         public void LoadWithLoadingScreen(ILoadOperation[] loadOperations)
         {
-            if (IsLoading) throw new InvalidOperationException("Cannot start new load operations while loading screen is still showing.");
+            if (IsLoading)
+                throw new InvalidOperationException(
+                    "Cannot start new load operations while loading screen is still showing.");
 
             StartCoroutine(ShowLoadingScreen(loadOperations));
         }

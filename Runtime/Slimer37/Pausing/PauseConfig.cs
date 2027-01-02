@@ -1,5 +1,6 @@
 using System.Linq;
 using Slimer37.SettingsObject;
+using Slimer37.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Layouts;
@@ -12,15 +13,14 @@ using UnityEditor;
 namespace Slimer37.Pausing
 {
     [CreateResource("Pause Menu Config")]
-    public class PauseConfig : SettingsObject.ScriptableSingleton<PauseConfig>
+    public class PauseConfig : SettingsObject.ScriptableSingleton<PauseConfig>, IPanelRendererSettings
     {
-        [SerializeField] private VisualTreeAsset _document;
-        [SerializeField] private PanelSettings _panelSettings;
+        [field: SerializeField] public VisualTreeAsset Document { get; private set; }
+        [field: SerializeField] public int SortingOrder { get; private set; }
+        [field: SerializeField] public PanelSettings PanelSettings { get; private set; }
         [SerializeField] private InputActionProperty _pauseAction;
         [SerializeField, InputControl] private string _editorPauseControl;
 
-        public VisualTreeAsset Document => _document;
-        public PanelSettings PanelSettings => _panelSettings;
         public InputAction PauseAction => _pauseAction.action;
 
         private void OverridePauseButton()
@@ -43,7 +43,7 @@ namespace Slimer37.Pausing
         private const string DefaultDocumentPath =
             "Packages/com.slimer37.basics/Runtime/UI/Default Pause Menu.uxml";
         private const string DefaultPanelSettingsPath =
-            "Packages/com.slimer37.basics/Runtime/UI/Default Pause Menu Panel.asset";
+            "Packages/com.slimer37.basics/Runtime/UI/Default Panel.asset";
 
         private void Reset()
         {
@@ -63,8 +63,8 @@ namespace Slimer37.Pausing
 
             _editorPauseControl = "<Keyboard>/backquote";
 
-            _document = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DefaultDocumentPath);
-            _panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(DefaultPanelSettingsPath);
+            Document = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DefaultDocumentPath);
+            PanelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(DefaultPanelSettingsPath);
 
             AssetDatabase.SaveAssetIfDirty(this);
         }
