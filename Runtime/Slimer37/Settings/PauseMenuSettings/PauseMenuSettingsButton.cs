@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 namespace Slimer37.Settings.PauseMenuSettings
 {
     [Preserve]
-    public class PauseMenuSettingsButton : IPauseMenuItem
+    public class PauseMenuSettingsButton : IPauseMenuButton
     {
         public string Label => "Settings";
 

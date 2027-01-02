@@ -2,7 +2,7 @@ using Slimer37.UI;
 
 namespace Slimer37.Pausing
 {
-    public interface IPauseMenuItem
+    public interface IPauseMenuButton
     {
         int Order => 0;
 

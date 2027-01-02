@@ -11,7 +11,7 @@ namespace Slimer37.Pausing
 {
     internal class PauseMenu : PanelConsumer
     {
-        private IPauseMenuItem[] _items;
+        private IPauseMenuButton[] _items;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Create()
@@ -35,8 +35,8 @@ namespace Slimer37.Pausing
         {
             _items = CurrentAssemblies.GetLoadedAssemblies()
                 .SelectMany(assembly => assembly.GetTypes())
-                .Where(type => !type.IsInterface && typeof(IPauseMenuItem).IsAssignableFrom(type))
-                .Select(type => (IPauseMenuItem)Activator.CreateInstance(type))
+                .Where(type => !type.IsInterface && typeof(IPauseMenuButton).IsAssignableFrom(type))
+                .Select(type => (IPauseMenuButton)Activator.CreateInstance(type))
                 .ToArray();
 
             Array.Sort(_items, (lItem, rItem) => lItem.Order.CompareTo(rItem.Order));
@@ -102,15 +102,15 @@ namespace Slimer37.Pausing
         {
             _buttonContainer = root.Q("button-container");
 
-            foreach (IPauseMenuItem item in _items)
+            foreach (IPauseMenuButton buttonData in _items)
             {
-                Button menuButton = new() { text = item.Label };
+                Button menuButton = new() { text = buttonData.Label };
 
                 menuButton.AddToClassList("menu-button");
 
-                menuButton.userData = item; 
+                menuButton.userData = buttonData;
 
-                menuButton.clicked += () => item.OnClick(_submenuStack);
+                menuButton.clicked += () => buttonData.OnClick(_submenuStack);
 
                 _buttonContainer.Add(menuButton);
             }
@@ -132,12 +132,12 @@ namespace Slimer37.Pausing
 
             foreach (VisualElement button in _buttonContainer.Children())
             {
-                IPauseMenuItem item = (IPauseMenuItem)button.userData;
+                IPauseMenuButton menuButton = (IPauseMenuButton)button.userData;
 
-                if (item == null) continue;
+                if (menuButton == null) continue;
 
-                button.style.display = item.ShouldInclude() ? DisplayStyle.Flex : DisplayStyle.None;
-                button.enabledSelf = item.IsEnabled();
+                button.style.display = menuButton.ShouldInclude() ? DisplayStyle.Flex : DisplayStyle.None;
+                button.enabledSelf = menuButton.IsEnabled();
             }
         }
 
