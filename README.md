@@ -67,6 +67,39 @@ The input for pausing can be configured at `Resources/Slimer37/Pause Menu Config
 
 If using the Input System, there is also an option to override the control in the editor. I usually use this to replace `Esc` with backtick `` ` ``.
 
+You can also add extra buttons to the pause menu. All classes implementing `IPauseMenuButton` are automatically instantiated:
+
+```c#
+[Preserve]
+public class HelloWorldPauseMenuButton : IPauseMenuButton
+{
+    public string Label => "Say Hello";
+
+    public void OnClick(MenuStack pauseMenuStack) => Debug.Log("Hello, World!");
+}
+```
+
+Other functions can be optionally implemented for finer-grained control:
+
+```c#
+[Preserve]
+public class SaveGamePauseMenuButton : IPauseMenuButton
+{
+    public string Label => "Save";
+
+    // Optional setup (parameterless constructor only)
+    // public SaveGamePauseMenuButton() { ... }
+
+    public void SetupButton(Button button) => LocalizationSystem.BindText(button, "menu.save");
+
+    public bool ShouldInclude() => SaveSystem.IsPlayingSaveGame;
+
+    public bool IsEnabled() => SaveSystem.IsSavingEnabled;
+
+    public void OnClick(MenuStack pauseMenuStack) => SaveSystem.Save();
+}
+```
+
 ### Settings Menu
 
 Specify a list of settings (separable into two columns as shown)
