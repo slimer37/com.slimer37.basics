@@ -25,7 +25,7 @@ namespace Slimer37.Pausing
 
         private void OverridePauseButton()
         {
-            _pauseAction.action.ApplyBindingOverride(new InputBinding(_editorPauseControl));
+            _pauseAction.action.ApplyBindingOverride(_editorPauseControl);
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
