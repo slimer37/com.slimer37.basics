@@ -1,9 +1,10 @@
 {
-    "name": "Slimer37.Samples.LoadingScreen",
+    "name": "Slimer37.Basics.Samples.Demo",
     "rootNamespace": "",
     "references": [
         "GUID:c4f2f844f7a4b8b498002031443c1afb",
-        "GUID:75469ad4d38634e559750d17036d5f7c"
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:cd9903fe2f398e645a30df970d0d71d5"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

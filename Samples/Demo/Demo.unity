@@ -257,7 +257,7 @@ GameObject:
   - component: {fileID: 2025232015}
   - component: {fileID: 2025232016}
   m_Layer: 0
-  m_Name: Load GUI
+  m_Name: Demo GUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
