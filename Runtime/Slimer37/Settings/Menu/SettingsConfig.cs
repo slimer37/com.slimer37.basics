@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 using Slimer37.SettingsObject;
 using Slimer37.UI;
 using UnityEngine.UIElements;
@@ -15,13 +14,14 @@ namespace Slimer37.Settings.Menu
     [CreateResource("Settings Config")]
     public class SettingsConfig : SettingsObject.ScriptableSingleton<SettingsConfig>, IPanelRendererSettings
     {
+        [SerializeField]
+        private Category[] _column1;
+        [SerializeField] private Category[] _column2;
+
+        [field: Header("Panel Renderer")]
         [field: SerializeField] public VisualTreeAsset Document { get; private set; }
         [field: SerializeField] public int SortingOrder { get; private set; } = 1;
         [field: SerializeField] public PanelSettings PanelSettings { get; private set; }
-
-        [SerializeField, FormerlySerializedAs("_categories")]
-        private Category[] _column1;
-        [SerializeField] private Category[] _column2;
 
         public IEnumerable<Category> CategoriesColumn1 => _column1;
         public IEnumerable<Category> CategoriesColumn2 => _column2;

@@ -15,11 +15,13 @@ namespace Slimer37.Pausing
     [CreateResource("Pause Menu Config")]
     public class PauseConfig : SettingsObject.ScriptableSingleton<PauseConfig>, IPanelRendererSettings
     {
+        [SerializeField] private InputActionProperty _pauseAction;
+        [SerializeField, InputControl] private string _editorPauseControl;
+
+        [field: Header("Panel Renderer")]
         [field: SerializeField] public VisualTreeAsset Document { get; private set; }
         [field: SerializeField] public int SortingOrder { get; private set; }
         [field: SerializeField] public PanelSettings PanelSettings { get; private set; }
-        [SerializeField] private InputActionProperty _pauseAction;
-        [SerializeField, InputControl] private string _editorPauseControl;
 
         public InputAction PauseAction => _pauseAction.action;
 
