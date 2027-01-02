@@ -44,17 +44,30 @@ namespace Slimer37.Pausing
         {
             base.OnEnable();
             Pause.Paused += OnPause;
+
+#if ENABLE_INPUT_SYSTEM
             PauseConfig.Instance.PauseAction.performed += OnPauseAction;
+#endif
         }
 
         protected override void OnDisable()
         {
             base.OnDisable();
             Pause.Paused -= OnPause;
+
+#if ENABLE_INPUT_SYSTEM
             PauseConfig.Instance.PauseAction.performed -= OnPauseAction;
+#endif
         }
 
+#if ENABLE_INPUT_SYSTEM
         private void OnPauseAction(InputAction.CallbackContext ctx)
+        {
+            OnPauseButtonPressed();
+        }
+#endif
+
+        private void OnPauseButtonPressed()
         {
             if (Pause.IsPaused)
             {
@@ -123,5 +136,15 @@ namespace Slimer37.Pausing
             Cursor.visible = _cursorVisible;
             Cursor.lockState = _cursorLockState;
         }
+
+#if ENABLE_LEGACY_INPUT_MANAGER && !ENABLE_INPUT_SYSTEM
+        private void Update()
+        {
+            if (Input.GetButtonDown(PauseConfig.Instance.PauseInputButtonName))
+            {
+                OnPauseButtonPressed();
+            }
+        }
+#endif
     }
 }

@@ -16,8 +16,12 @@ namespace Slimer37.Pausing
     public class PauseConfig : SettingsObject.ScriptableSingleton<PauseConfig>, IPanelRendererSettings
     {
         [field: SerializeField] public bool FreezeTime { get; private set; } = true;
+#if ENABLE_INPUT_SYSTEM
         [SerializeField] private InputActionProperty _pauseAction;
         [SerializeField, InputControl] private string _editorPauseControl;
+#elif ENABLE_LEGACY_INPUT_MANAGER
+        [SerializeField] public string PauseInputButtonName { get; private set; } = "Cancel";
+#endif
 
         [field: Header("Panel Renderer")]
         [field: SerializeField] public VisualTreeAsset Document { get; private set; }
@@ -26,21 +30,22 @@ namespace Slimer37.Pausing
 
         public InputAction PauseAction => _pauseAction.action;
 
-        private void OverridePauseButton()
-        {
-            _pauseAction.action.ApplyBindingOverride(_editorPauseControl);
-        }
-
+#if ENABLE_INPUT_SYSTEM
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void Init()
+        private static void Init() => Instance.SetupInput();
+
+        private void SetupInput()
         {
             if (Application.isEditor)
             {
-                Instance.OverridePauseButton();
+                if (_pauseAction.action == null || string.IsNullOrEmpty(_editorPauseControl)) return;
+
+                _pauseAction.action.ApplyBindingOverride(_editorPauseControl);
             }
 
-            Instance.PauseAction.Enable();
+            _pauseAction.action?.Enable();
         }
+#endif
 
 #if UNITY_EDITOR
         private const string DefaultDocumentPath =
@@ -50,6 +55,7 @@ namespace Slimer37.Pausing
 
         private void Reset()
         {
+#if ENABLE_INPUT_SYSTEM
             if (InputSystem.actions)
             {
                 string path = AssetDatabase.GetAssetPath(InputSystem.actions);
@@ -65,6 +71,7 @@ namespace Slimer37.Pausing
             }
 
             _editorPauseControl = "<Keyboard>/backquote";
+#endif
 
             Document = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DefaultDocumentPath);
             PanelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(DefaultPanelSettingsPath);
