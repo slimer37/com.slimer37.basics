@@ -1,18 +1,22 @@
 using System;
+using Slimer37.UI;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Slimer37.Settings.Menu
 {
-    public class SettingsMenu : MonoBehaviour
+    public class SettingsMenu : PanelConsumer, ICloseable
     {
-        [SerializeField] private string _title = "Settings";
-
         private Action _onResetPrefs;
+        
+        internal static SettingsMenu Instance { get; private set; }
 
-        private void Awake()
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Init()
         {
-            Generate(GetComponent<UIDocument>());
+            Instance = PersistentMenuUtility.CreatePersistentMenuObject<SettingsMenu>(
+                "Settings Menu",
+                SettingsConfig.Instance);
         }
 
         private void AddCategory(VisualElement container, SettingsConfig.Category category)
@@ -38,10 +42,8 @@ namespace Slimer37.Settings.Menu
             }
         }
 
-        private void Generate(UIDocument document)
+        protected override void SetupUI(VisualElement root)
         {
-            VisualElement root = document.rootVisualElement;
-
             VisualElement settingsBox = root.Q("settings-box");
 
             VisualElement column1Container = new() { name = "column-1" };
@@ -67,14 +69,14 @@ namespace Slimer37.Settings.Menu
 
             resetPrefsButton.clicked += _onResetPrefs;
 
-            doneButton.clicked += () => root.visible = false;
+            doneButton.clicked += Close;
 
-            FillSliders(document);
+            FillSliders(root);
         }
 
-        private void FillSliders(UIDocument document)
+        private void FillSliders(VisualElement root)
         {
-            document.rootVisualElement.Query(className: "unity-base-slider").ForEach(e =>
+            root.Query(className: "unity-base-slider").ForEach(e =>
             {
                 if (e.GetFirstOfType<Scroller>() != null) return;
                 
@@ -87,6 +89,21 @@ namespace Slimer37.Settings.Menu
                     SliderSettingHelper.SkinSlider(slider);
                 }
             });
+        }
+
+        private MenuStack _stack;
+
+        public void Open(MenuStack stack)
+        {
+            _stack = stack;
+            _stack.Push(this);
+            Panel.enabled = true;
+        }
+
+        public void Close()
+        {
+            _stack?.Closed(this);
+            Panel.enabled = false;
         }
     }
 }

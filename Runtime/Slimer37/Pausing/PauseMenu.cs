@@ -1,7 +1,8 @@
 using System;
+using System.Linq;
 using Slimer37.UI;
 using UnityEngine;
-using UnityEngine.Events;
+using UnityEngine.Assemblies;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using Cursor = UnityEngine.Cursor;
@@ -10,22 +11,7 @@ namespace Slimer37.Pausing
 {
     internal class PauseMenu : PanelConsumer
     {
-        [Serializable]
-        private class SubMenu
-        {
-            public string Label;
-            public PanelRenderer Renderer;
-        }
-
-        [Serializable]
-        private struct ExtraButton
-        {
-            public string Label;
-            public UnityEvent Click;
-        }
-
-        [SerializeField] private SubMenu[] _subMenus;
-        [SerializeField] private ExtraButton[] _extraButtons;
+        private IPauseMenuItem[] _items;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Create()
@@ -39,7 +25,20 @@ namespace Slimer37.Pausing
         private bool _cursorVisible;
         private CursorLockMode _cursorLockState;
 
-        private SubMenu _activeSubMenu;
+        private readonly MenuStack _submenuStack = new();
+
+        private void Start() => RegisterItems();
+
+        private void RegisterItems()
+        {
+            _items = CurrentAssemblies.GetLoadedAssemblies()
+                .SelectMany(assembly => assembly.GetTypes())
+                .Where(type => !type.IsInterface && typeof(IPauseMenuItem).IsAssignableFrom(type))
+                .Select(type => (IPauseMenuItem)Activator.CreateInstance(type))
+                .ToArray();
+
+            Array.Sort(_items, (lItem, rItem) => lItem.Order.CompareTo(rItem.Order));
+        }
 
         protected override void OnEnable()
         {
@@ -59,7 +58,8 @@ namespace Slimer37.Pausing
         {
             if (Pause.IsPaused)
             {
-                if (CloseMenuOrSubMenu())
+                // Try to close top menu, if none then unpause
+                if (_submenuStack.CloseTop() == null)
                 {
                     Pause.IsPaused = false;
                 }
@@ -78,19 +78,6 @@ namespace Slimer37.Pausing
             else RestoreCursor();
         }
 
-        private bool CloseMenuOrSubMenu()
-        {
-            if (_activeSubMenu != null && _activeSubMenu.Renderer.enabled)
-            {
-                _activeSubMenu.Renderer.enabled = false;
-                _activeSubMenu = null;
-
-                return false;
-            }
-
-            return true;
-        }
-
         private void Resume()
         {
             Pause.IsPaused = false;
@@ -100,31 +87,16 @@ namespace Slimer37.Pausing
         {
             VisualElement buttonContainer = root.Q("button-container");
 
-            // foreach (SubMenu subMenu in _subMenus)
-            // {
-            //     Button menuButton = new() { text = subMenu.Label };
-            //     
-            //     menuButton.AddToClassList("menu-button");
-            //
-            //     menuButton.clicked += () =>
-            //     {
-            //         subMenu.Renderer.enabled = true;
-            //         _activeSubMenu = subMenu;
-            //     };
-            //     
-            //     buttonContainer.Add(menuButton);
-            // }
-            //
-            // foreach (ExtraButton extraButton in _extraButtons)
-            // {
-            //     Button menuButton = new() { text = extraButton.Label };
-            //     
-            //     menuButton.AddToClassList("menu-button");
-            //
-            //     menuButton.clicked += () => extraButton.Click?.Invoke();
-            //     
-            //     buttonContainer.Add(menuButton);
-            // }
+            foreach (IPauseMenuItem item in _items)
+            {
+                Button menuButton = new() { text = item.Label };
+
+                menuButton.AddToClassList("menu-button");
+
+                menuButton.clicked += () => item.OnClick(_submenuStack);
+
+                buttonContainer.Add(menuButton);
+            }
 
             Button resumeButton = new() { text = "Resume" };
 

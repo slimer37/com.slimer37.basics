@@ -28,7 +28,6 @@ namespace Slimer37.Pausing
 
         private static void SetPaused(bool pause)
         {
-            Debug.Log(pause);
             if (s_isPaused == pause) return;
 
             if (pause && !s_canPause) return;

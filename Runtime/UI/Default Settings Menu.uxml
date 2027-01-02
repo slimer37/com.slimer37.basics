@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Packages/com.slimer37.basics/Runtime/UI/SettingsStyle.uss?fileID=7433441132597879392&amp;guid=d6332a2fa6981184d9f8617752a9975c&amp;type=3#SettingsStyle"/>
+    <ui:Label text="Settings" name="title"/>
+    <ui:ScrollView name="settings-scroll">
+        <ui:VisualElement name="settings-box"/>
+    </ui:ScrollView>
+    <ui:VisualElement name="button-box">
+        <ui:Button text="Done" name="done-button"/>
+        <ui:Button text="Reset To Default" name="reset-prefs-button"/>
+    </ui:VisualElement>
+</ui:UXML>

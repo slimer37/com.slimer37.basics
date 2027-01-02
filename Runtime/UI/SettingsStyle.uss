@@ -1,0 +1,117 @@
+:root {
+    padding: 100px;
+    
+    color: white;
+    
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+.category-header {
+    font-size: 25px;
+    -unity-font-style: bold;
+    height: 40px;
+    margin-top: 15px;
+    margin-bottom: 7.5px;
+}
+
+.setting-label {
+    -unity-text-align: middle-right;
+    width: 150px;
+    margin-right: 15px;
+}
+
+#title {
+    font-size: 50px;
+    -unity-font-style: bold;
+    -unity-text-align: upper-left;
+    margin-bottom: 30px;
+}
+
+#settings-scroll {
+    margin: 20px 0;
+}
+
+#settings-box {
+    flex-direction: row;
+    padding: 0 20px;
+}
+
+#column-1, #column-2 {
+    padding: 15px 20px;
+    width: 50%;
+}
+
+#button-box {
+    align-self: center;
+}
+
+#button-box .unity-button {
+    width: 250px;
+    color: black;
+}
+
+.value-label {
+    width: 80px;
+}
+
+/* Scroller styles */
+
+Scroller {
+    width: 20px;
+    min-width: 20px;
+}
+
+Scroller RepeatButton {
+    width: 100%;
+    height: 18px;
+}
+
+ScrollerSlider {
+    width: 100%;
+    min-width: 0;
+    margin-top: 18px;
+    margin-bottom: 18px;
+}
+
+ScrollerSlider #unity-dragger {
+    border-width: 1px;
+    border-color: gray;
+    left: initial;
+    width: 100%;
+}
+
+ScrollerSlider #unity-dragger:hover {
+    background-color: lightgray;
+}
+
+ScrollerSlider #unity-tracker {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+/* Control Styles */
+
+.control-group .unity-base-slider {
+    flex-grow: 1;
+}
+
+.control-group #unity-tracker {
+    height: 10px;
+    margin-top: -5px;
+}
+
+#fill-tracker {
+    background-color: #FFE600;
+}
+
+/* Slider handle */
+.control-group .unity-base-slider:focus #unity-dragger {
+    border-color: #e6d32e;
+}
+
+.control-group {
+    flex-direction: row;
+    flex-shrink: 0;
+    flex-grow: 0;
+    height: 35px;
+}

@@ -1,0 +1,18 @@
+{
+    "name": "Slimer37.Settings.PauseMenuSettings",
+    "rootNamespace": "",
+    "references": [
+        "GUID:cd9903fe2f398e645a30df970d0d71d5",
+        "GUID:e51c90ce86046e447ae881f120986e95",
+        "GUID:2f3ab03d46be39e4c9b1526548e747f0"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
