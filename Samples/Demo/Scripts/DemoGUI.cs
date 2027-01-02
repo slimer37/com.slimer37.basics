@@ -41,13 +41,13 @@ namespace Samples.Demo.Scripts
         {
             GUILayout.BeginArea(new Rect(20, 20, 200, 200));
 
-            GUILayout.Label($"Loading Screen Up: {LoadingScreen.Current.IsLoading}");
+            GUILayout.Label($"Loading Screen Up: {LoadingScreen.IsLoading}");
             GUILayout.Label($"Paused: {Pause.IsPaused}");
             GUILayout.Label($"Time Scale: {Time.timeScale}");
 
             GUILayout.Space(10);
 
-            if (!LoadingScreen.Current.IsLoading)
+            if (!LoadingScreen.IsLoading)
             {
                 if (GUILayout.Button("Test"))
                 {
@@ -60,7 +60,7 @@ namespace Samples.Demo.Scripts
                     GUI.FocusControl(null);
 
                     _currentLoad = new FakeLoadOperation(duration);
-                    LoadingScreen.Current.LoadWithLoadingScreen(new ILoadOperation[] { _currentLoad });
+                    LoadingScreen.LoadWithLoadingScreen(new ILoadOperation[] { _currentLoad });
                 }
 
                 GUILayout.BeginHorizontal();

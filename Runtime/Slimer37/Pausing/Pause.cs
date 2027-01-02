@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Slimer37.Pausing
 {
@@ -22,6 +23,14 @@ namespace Slimer37.Pausing
             Paused = null;
             s_isPaused = false;
             s_canPause = true;
+            
+            SceneManager.sceneLoaded -= OnSceneLoad;
+            SceneManager.sceneLoaded += OnSceneLoad;
+        }
+
+        private static void OnSceneLoad(Scene scene, LoadSceneMode mode)
+        {
+            if (PauseConfig.Instance.FreezeTime && mode == LoadSceneMode.Single) Time.timeScale = 1f;
         }
 
         public static void SetEnabled(bool enable) => s_canPause = enable;

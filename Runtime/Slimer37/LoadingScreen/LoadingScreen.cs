@@ -5,30 +5,33 @@ using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 
 namespace Slimer37.LoadingScreen
 {
     [AutoStaticsCleanup]
-    public partial class LoadingScreen : MonoBehaviour
+    public static partial class LoadingScreen
     {
-        public bool IsLoading { get; private set; }
+        public static bool IsLoading { get; private set; }
+        public static PanelRenderer Panel { get; private set; }
 
-        public static LoadingScreen Current { get; private set; }
+        public static event Action OnShown;
+        public static event Action OnHidden;
 
-        public event Action OnShown;
-        public event Action OnHidden;
+        private static LoadingScreenAnimator s_loadingScreenAnimator;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Init()
         {
-            Current = PersistentMenuUtility.CreatePersistentMenuObject<LoadingScreen>(
+            s_loadingScreenAnimator = PersistentMenuUtility.CreatePersistentMenuObject<LoadingScreenAnimator>(
                 "Loading Screen",
-                LoadingScreenConfig.Instance,
-                typeof(LoadingScreenAnimator));
+                LoadingScreenConfig.Instance);
+
+            Panel = s_loadingScreenAnimator.GetComponent<PanelRenderer>();
         }
 
 #if UNITY_ADDRESSABLES
-        public void LoadAddressableScenes(params object[] addressableSceneKeys)
+        public static void LoadAddressableScenes(params object[] addressableSceneKeys)
         {
             ILoadOperation[] loadOperations = GetLoadOperations(addressableSceneKeys,
                 (key, mode) =>
@@ -38,7 +41,7 @@ namespace Slimer37.LoadingScreen
         }
 #endif
 
-        public void LoadScenesByIndices(params int[] sceneIndices)
+        public static void LoadScenesByIndices(params int[] sceneIndices)
         {
             ILoadOperation[] loadOperations = GetLoadOperations(sceneIndices,
                 (sceneIndex, mode) => new AsyncOperationWrapper(SceneManager.LoadSceneAsync(sceneIndex, mode)));
@@ -46,7 +49,7 @@ namespace Slimer37.LoadingScreen
             LoadWithLoadingScreen(loadOperations);
         }
 
-        public void LoadScenesByNames(params string[] sceneNames)
+        public static void LoadScenesByNames(params string[] sceneNames)
         {
             ILoadOperation[] loadOperations = GetLoadOperations(sceneNames,
                 (sceneName, mode) => new AsyncOperationWrapper(SceneManager.LoadSceneAsync(sceneName, mode)));
@@ -54,7 +57,7 @@ namespace Slimer37.LoadingScreen
             LoadWithLoadingScreen(loadOperations);
         }
 
-        private ILoadOperation[] GetLoadOperations<T>(T[] keys, Func<T, LoadSceneMode, ILoadOperation> loader)
+        private static ILoadOperation[] GetLoadOperations<T>(T[] keys, Func<T, LoadSceneMode, ILoadOperation> loader)
         {
             var operations = new ILoadOperation[keys.Length];
 
@@ -68,25 +71,22 @@ namespace Slimer37.LoadingScreen
             return operations;
         }
 
-        public void LoadWithLoadingScreen(ILoadOperation[] loadOperations)
+        public static void LoadWithLoadingScreen(ILoadOperation[] loadOperations)
         {
             if (IsLoading)
                 throw new InvalidOperationException(
                     "Cannot start new load operations while loading screen is still showing.");
 
-            StartCoroutine(ShowLoadingScreen(loadOperations));
+            s_loadingScreenAnimator.StartCoroutine(ShowLoadingScreen(loadOperations));
         }
 
-        // ReSharper disable Unity.PerformanceAnalysis
-        private IEnumerator ShowLoadingScreen(ILoadOperation[] loadOperations)
+        private static IEnumerator ShowLoadingScreen(ILoadOperation[] loadOperations)
         {
             IsLoading = true;
 
             OnShown?.Invoke();
 
-            Time.timeScale = 1;
-
-            yield return GetComponent<LoadingScreenAnimator>().Show(loadOperations);
+            yield return s_loadingScreenAnimator.Show(loadOperations);
 
             OnHidden?.Invoke();
 

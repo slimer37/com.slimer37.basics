@@ -9,7 +9,7 @@ namespace Slimer37.LoadingScreen
         float PercentComplete { get; }
     }
 
-    public partial class LoadingScreen
+    public static partial class LoadingScreen
     {
 #if UNITY_ADDRESSABLES
         private class AsyncOperationHandleWrapper : ILoadOperation
