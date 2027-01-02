@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Slimer37.SettingsObject;
 using Slimer37.UI;
@@ -71,13 +72,16 @@ namespace Slimer37.Settings.Menu
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void SetDefaults()
         {
-            foreach (Category category in Instance._column1)
+            foreach (Category category in Instance._column1.Concat(Instance._column2))
             {
                 foreach (Setting setting in category.Settings)
                 {
                     // Skip if key is invalid
                     if (string.IsNullOrEmpty(setting.Key))
+                    {
+                        Debug.LogWarning($"\"{setting.Label}\" has no key assigned.");
                         continue;
+                    }
 
                     // Only set default if nothing stored yet
                     if (PlayerPrefs.HasKey(setting.Key))
