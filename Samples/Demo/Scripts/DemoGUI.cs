@@ -60,7 +60,7 @@ namespace Samples.Demo.Scripts
                     GUI.FocusControl(null);
 
                     _currentLoad = new FakeLoadOperation(duration);
-                    LoadingScreen.LoadWithLoadingScreen(new ILoadOperation[] { _currentLoad });
+                    LoadingScreen.LoadWithLoadingScreen(_currentLoad);
                 }
 
                 GUILayout.BeginHorizontal();

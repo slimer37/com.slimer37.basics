@@ -71,7 +71,7 @@ namespace Slimer37.LoadingScreen
             return operations;
         }
 
-        public static void LoadWithLoadingScreen(ILoadOperation[] loadOperations)
+        public static void LoadWithLoadingScreen(params ILoadOperation[] loadOperations)
         {
             if (IsLoading)
                 throw new InvalidOperationException(
