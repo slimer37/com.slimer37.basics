@@ -12,8 +12,8 @@
   },
   "samples": [
     {
-      "displayName": "Default UI Demos",
-      "path": "Samples/Demo"
+      "displayName": "Demo",
+      "path": "Samples~/Demo"
     }
   ]
 }
