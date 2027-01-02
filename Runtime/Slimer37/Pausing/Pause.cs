@@ -34,7 +34,7 @@ namespace Slimer37.Pausing
 
             s_isPaused = pause;
 
-            Time.timeScale = pause ? 0 : 1;
+            if (PauseConfig.Instance.FreezeTime) Time.timeScale = pause ? 0 : 1;
 
             Paused?.Invoke(pause);
         }

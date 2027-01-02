@@ -15,6 +15,7 @@ namespace Slimer37.Pausing
     [CreateResource("Pause Menu Config")]
     public class PauseConfig : SettingsObject.ScriptableSingleton<PauseConfig>, IPanelRendererSettings
     {
+        [field: SerializeField] public bool FreezeTime { get; private set; } = true;
         [SerializeField] private InputActionProperty _pauseAction;
         [SerializeField, InputControl] private string _editorPauseControl;
 
