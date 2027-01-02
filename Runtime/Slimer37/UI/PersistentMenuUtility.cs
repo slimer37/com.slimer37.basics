@@ -13,7 +13,10 @@ namespace Slimer37.UI
         {
             if (s_menuObjectParent) return;
 
-            s_menuObjectParent = new GameObject("Persistent Menus");
+            s_menuObjectParent = new GameObject("Persistent Menus")
+            {
+                hideFlags = HideFlags.NotEditable
+            };
 
             Object.DontDestroyOnLoad(s_menuObjectParent);
         }
@@ -31,7 +34,8 @@ namespace Slimer37.UI
         }
 
         public static TMenu CreatePersistentMenuObject<TMenu>(string name, VisualTreeAsset document,
-            PanelSettings panelSettings, int sortingOrder = 0, params Type[] additionalComponents) where TMenu : Component
+            PanelSettings panelSettings, int sortingOrder = 0, params Type[] additionalComponents)
+            where TMenu : Component
         {
             if (!document || !panelSettings)
             {
@@ -41,7 +45,10 @@ namespace Slimer37.UI
 
             CreateParentIfDoesntExist();
 
-            GameObject hostObject = new(name);
+            GameObject hostObject = new(name)
+            {
+                hideFlags = HideFlags.NotEditable
+            };
 
             hostObject.transform.SetParent(s_menuObjectParent.transform);
 
